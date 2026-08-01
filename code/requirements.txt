@@ -1,0 +1,6 @@
+pandas==3.0.5
+numpy==2.5.1
+python-dotenv==1.2.2
+loguru==0.7.3
+tqdm==4.70.0
+pydantic==2.13.4
