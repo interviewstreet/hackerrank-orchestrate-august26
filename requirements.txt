@@ -1,0 +1,13 @@
+faster-whisper==1.2.1
+joblib==1.5.3
+numpy==2.4.6
+opencv-python-headless==5.0.0.93
+pandas==3.0.5
+pillow==12.3.0
+pydantic==2.13.4
+pytesseract==0.3.13
+python-dateutil==2.9.0.post0
+rapidfuzz==3.14.5
+ruff==0.16.1
+scikit-learn==1.9.0
+pytest==9.1.1
