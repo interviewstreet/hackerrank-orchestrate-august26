@@ -72,6 +72,37 @@ You may use any language or runtime. Python, JavaScript, and TypeScript are all 
 
 ---
 
+## Run The Baseline Router
+
+From the repository root:
+
+```bash
+python3 code/main.py
+```
+
+This reads from `dataset/messages.csv` and writes predictions to `dataset/output.csv`.
+
+Optional arguments:
+
+```bash
+python3 code/main.py --dataset-dir dataset --input-file messages.csv --output-file dataset/output.csv
+```
+
+Run against solved sample rows for tuning:
+
+```bash
+python3 code/main.py --input-file sample_messages.csv --output-file dataset/output_sample.csv
+python3 code/evaluation/main.py --pred-file dataset/output_sample.csv
+```
+
+Run regression tests:
+
+```bash
+python3 -m unittest discover -s code/evaluation -p "test_*.py" -v
+```
+
+---
+
 ## Requirements
 
 Your solution must:
