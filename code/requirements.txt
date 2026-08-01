@@ -1,0 +1,3 @@
+# Runtime uses the Python standard library only.
+# pytest is required for the included test suite.
+pytest>=8.0,<9.0
