@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from code.agents.data_loader import load_dataset
 from code.config import get_config, validate_config
+from code.orchestrator import Orchestrator
 from code.utils.logging import get_logger, log_operation, setup_logging
 
 logger = get_logger("main")
@@ -154,9 +155,16 @@ def main() -> int:
         logger.info("Validation complete, exiting (--validate-only)")
         return 0
 
-    # TODO: Phase 2+ - Run routing pipeline
-    logger.info("Phase 1 complete: Data loading and validation successful")
-    logger.info("Routing pipeline not yet implemented (Phase 2+)")
+    # Run routing pipeline
+    with log_operation(logger, "main", "routing"):
+        logger.info("Starting routing pipeline...")
+        output_path = config.paths.dataset_dir / "output.csv"
+
+        orchestrator = Orchestrator(graph)
+        orchestrator.initialize()
+        orchestrator.generate_output(output_path)
+
+        logger.info(f"Routing complete. Output: {output_path}")
 
     print_stats(graph)
 

@@ -30,6 +30,15 @@ from code.agents.context_agent import (
     ContextCache,
     get_context_agent,
 )
+from code.agents.router_agent import (
+    RouterAgent,
+    RoutingAction,
+    RoutingDecision,
+)
+from code.agents.safety_agent import (
+    SafetyAgent,
+    SafetyResult,
+)
 
 __all__ = [
     # Data Loader
@@ -49,4 +58,11 @@ __all__ = [
     "MediaAgent",
     "get_media_agent",
     "analyze_media",
+    # Router Agent
+    "RouterAgent",
+    "RoutingAction",
+    "RoutingDecision",
+    # Safety Agent
+    "SafetyAgent",
+    "SafetyResult",
 ]
