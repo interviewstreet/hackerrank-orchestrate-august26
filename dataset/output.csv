@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0243;message_0102;message_0101
-msg_091,mute,scam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.98,message_0238;message_0381
-msg_090,digest,personal,The message has moderate relevance and is better suited for batched review.,0.66,none
-msg_048,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0151;message_0237;message_0152
+msg_023,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.98,message_0243;message_0102;message_0101
+msg_091,mute,scam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.99,message_0238;message_0381
+msg_090,digest,personal,The message has moderate relevance and is better suited for batched review.,0.63,none
+msg_048,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.97,message_0151;message_0237;message_0152
 msg_040,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0136;message_0135;message_0259
-msg_075,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.94,message_0206;message_0205;message_0293
-msg_005,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0065;message_0066;message_0332
-msg_104,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0383;message_0232;message_0050
-msg_069,mute,greeting,The message has moderate relevance and is better suited for batched review.,0.82,message_0177;message_0193;message_0042
-msg_107,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0369;message_0235;message_0056
-msg_070,digest,event,The message appears useful but not critical enough to bypass the user's quiet hours.,0.79,message_0023;message_0045;message_0213
+msg_075,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.95,message_0206;message_0205;message_0293
+msg_005,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.97,message_0065;message_0066;message_0332
+msg_104,mute,personal,Repeated low-value patterns for this user suggest muting to reduce notification noise.,0.84,message_0383;message_0232;message_0050
+msg_069,mute,greeting,Repeated low-value patterns for this user suggest muting to reduce notification noise.,0.83,message_0177;message_0193;message_0042
+msg_107,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0369;message_0235;message_0056
+msg_070,digest,event,The message appears useful but not critical enough to bypass the user's quiet hours.,0.78,message_0023;message_0045;message_0213
 msg_003,notify,business_update,The message has moderate relevance and is better suited for batched review.,0.83,message_0400;message_0031;message_0061
-msg_099,notify,personal,A direct personal message with good utility should be surfaced immediately.,0.83,message_0227;message_0055;message_0228
-msg_008,digest,business_update,The message appears useful but not critical enough to bypass the user's quiet hours.,0.80,message_0296;message_0071;message_0072
-msg_092,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0346;message_0344
-msg_060,digest,promotion,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.77,message_0284;message_0176;message_0404
-msg_004,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.94,message_0245;message_0005;message_0064
-msg_030,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.80,message_0050;message_0335;message_0115
-msg_045,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0146;message_0145;message_0266
-msg_052,mute,business_update,"Risk indicators are elevated, so muting avoids unnecessary or unsafe interruptions.",0.86,message_0159;message_0207;message_0208
-msg_009,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.71,message_0074;message_0073
-msg_071,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0197;message_0198;message_0274
+msg_099,notify,personal,A direct personal message with good utility should be surfaced immediately.,0.85,message_0227;message_0055;message_0228
+msg_008,digest,business_update,The message appears useful but not critical enough to bypass the user's quiet hours.,0.79,message_0296;message_0071;message_0072
+msg_092,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.72,message_0346;message_0344
+msg_060,digest,promotion,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0284;message_0176;message_0404
+msg_004,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.95,message_0245;message_0005;message_0064
+msg_030,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.81,message_0050;message_0335;message_0115
+msg_045,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0146;message_0145;message_0266
+msg_052,mute,business_update,Repeated low-value patterns for this user suggest muting to reduce notification noise.,0.88,message_0159;message_0207;message_0208
+msg_009,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.70,message_0074;message_0073
+msg_071,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0197;message_0198;message_0274
 msg_016,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.97,message_0024;message_0202;message_0184
 msg_065,digest,promotion,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0261;message_0185;message_0260
 msg_038,mute,forward,The message has moderate relevance and is better suited for batched review.,0.82,message_0131;message_0132
-msg_086,digest,unknown,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.60,message_0222
-msg_014,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.82,message_0258;message_0018;message_0017
-msg_094,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.83,message_0356;message_0220;message_0203
+msg_086,digest,unknown,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.58,message_0222
+msg_014,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.83,message_0258;message_0018;message_0017
+msg_094,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.85,message_0356;message_0220;message_0203
 msg_029,digest,promotion,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.72,message_0049;message_0401;message_0113
-msg_105,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0373;message_0372;message_0233
-msg_002,notify,personal,The message has moderate relevance and is better suited for batched review.,0.82,message_0003;message_0041;message_0059
-msg_010,digest,business_update,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0011;message_0242;message_0076
-msg_078,mute,forward,The message has moderate relevance and is better suited for batched review.,0.79,message_0211;message_0212
-msg_013,digest,promotion,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0082;message_0081
-msg_018,mute,greeting,The message has moderate relevance and is better suited for batched review.,0.86,message_0026;message_0092;message_0091
-msg_044,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.98,message_0143;message_0144;message_0036
-msg_032,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.77,message_0119;message_0285;message_0120
-msg_106,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.98,message_0377;message_0376;message_0234
+msg_105,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0373;message_0372;message_0233
+msg_002,notify,personal,The message has moderate relevance and is better suited for batched review.,0.83,message_0003;message_0041;message_0059
+msg_010,digest,business_update,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.72,message_0011;message_0242;message_0076
+msg_078,mute,forward,Repeated low-value patterns for this user suggest muting to reduce notification noise.,0.80,message_0211;message_0212
+msg_013,digest,promotion,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0082;message_0081
+msg_018,mute,greeting,Repeated low-value patterns for this user suggest muting to reduce notification noise.,0.87,message_0026;message_0092;message_0091
+msg_044,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.99,message_0143;message_0144;message_0036
+msg_032,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0119;message_0285;message_0120
+msg_106,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.99,message_0377;message_0376;message_0234
 msg_006,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.98,message_0269;message_0029;message_0044
-msg_109,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.95,message_0151;message_0237;message_0152
+msg_109,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0151;message_0237;message_0152
 msg_108,mute,scam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.99,message_0094;message_0093;message_0236
-msg_019,mute,event,"Risk indicators are elevated, so muting avoids unnecessary or unsafe interruptions.",0.86,message_0277;message_0094;message_0093
+msg_019,mute,event,Repeated low-value patterns for this user suggest muting to reduce notification noise.,0.87,message_0277;message_0094;message_0093
 msg_088,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.63,message_0050;message_0335;message_0224
-msg_056,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0168;message_0167;message_0217
+msg_056,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0168;message_0167;message_0217
 msg_027,digest,promotion,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0272;message_0033;message_0007
-msg_050,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.93,message_0279;message_0155;message_0156
-msg_083,notify,personal,The message has moderate relevance and is better suited for batched review.,0.68,message_0219
-msg_063,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0182;message_0181
-msg_033,digest,greeting,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.72,message_0121;message_0122
-msg_061,mute,greeting,The message has moderate relevance and is better suited for batched review.,0.82,message_0177;message_0193;message_0042
-msg_020,mute,scam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.99,message_0096;message_0095;message_0114
+msg_050,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.94,message_0279;message_0155;message_0156
+msg_083,notify,personal,The message has moderate relevance and is better suited for batched review.,0.70,message_0219
+msg_063,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0182;message_0181
+msg_033,digest,greeting,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.71,message_0121;message_0122
+msg_061,mute,greeting,Repeated low-value patterns for this user suggest muting to reduce notification noise.,0.84,message_0177;message_0193;message_0042
+msg_020,mute,scam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.98,message_0096;message_0095;message_0114
 msg_017,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0090;message_0089
 msg_058,mute,forward,The message has moderate relevance and is better suited for batched review.,0.82,message_0241;message_0039;message_0040
 msg_026,mute,business_update,"Risk indicators are elevated, so muting avoids unnecessary or unsafe interruptions.",0.85,message_0032;message_0108;message_0107
 msg_047,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0149;message_0150;message_0001
-msg_046,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0148;message_0147;message_0024
-msg_042,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.97,message_0140;message_0139;message_0058
-msg_079,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0023;message_0045;message_0213
+msg_046,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0148;message_0147;message_0024
+msg_042,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.98,message_0140;message_0139;message_0058
+msg_079,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0023;message_0045;message_0213
 msg_098,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0226;message_0168;message_0167
-msg_037,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0001;message_0029;message_0129
-msg_007,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0070;message_0069
-msg_085,mute,spam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.83,message_0221
-msg_001,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0057;message_0240;message_0058
+msg_037,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0001;message_0029;message_0129
+msg_007,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.72,message_0070;message_0069
+msg_085,mute,spam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.81,message_0221
+msg_001,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.97,message_0057;message_0240;message_0058
 msg_021,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.98,message_0097;message_0067;message_0098
-msg_028,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.82,message_0034;message_0111;message_0257
-msg_012,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0079;message_0247;message_0080
-msg_064,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0024;message_0201;message_0087
-msg_103,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0382;message_0231;message_0390
-msg_031,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.78,message_0118;message_0117;message_0249
-msg_057,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0041;message_0266;message_0003
-msg_087,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.63,message_0223;message_0204;message_0358
-msg_067,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.77,message_0097;message_0067;message_0030
-msg_039,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.97,message_0037;message_0002;message_0255
-msg_082,notify,personal,The message has moderate relevance and is better suited for batched review.,0.72,message_0218;message_0397
-msg_066,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.83,message_0187;message_0034;message_0257
-msg_049,notify,business_update,The message has moderate relevance and is better suited for batched review.,0.84,message_0291;message_0153;message_0154
-msg_015,mute,scam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.99,message_0199;message_0085;message_0213
-msg_051,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.83,message_0257;message_0157;message_0104
-msg_097,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0359;message_0054;message_0225
-msg_089,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.89,none
+msg_028,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.84,message_0034;message_0111;message_0257
+msg_012,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0079;message_0247;message_0080
+msg_064,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.77,message_0024;message_0201;message_0087
+msg_103,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0382;message_0231;message_0390
+msg_031,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0118;message_0117;message_0249
+msg_057,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0041;message_0266;message_0003
+msg_087,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.64,message_0223;message_0204;message_0358
+msg_067,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0097;message_0067;message_0030
+msg_039,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.98,message_0037;message_0002;message_0255
+msg_082,notify,personal,The message has moderate relevance and is better suited for batched review.,0.73,message_0218;message_0397
+msg_066,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.85,message_0187;message_0034;message_0257
+msg_049,notify,business_update,The message has moderate relevance and is better suited for batched review.,0.85,message_0291;message_0153;message_0154
+msg_015,mute,scam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.98,message_0199;message_0085;message_0213
+msg_051,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.85,message_0257;message_0157;message_0104
+msg_097,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0359;message_0054;message_0225
+msg_089,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.91,none
 msg_053,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.77,message_0253;message_0161;message_0411
-msg_059,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0213;message_0196;message_0174
-msg_024,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.83,message_0257;message_0157;message_0104
-msg_072,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0023;message_0045;message_0199
+msg_059,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.98,message_0213;message_0196;message_0174
+msg_024,mute,promotion,This appears promotional and low-value for the user based on prior engagement patterns.,0.85,message_0257;message_0157;message_0104
+msg_072,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0023;message_0045;message_0199
 msg_036,digest,business_update,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.70,message_0127;message_0283;message_0128
-msg_076,mute,business_update,"Risk indicators are elevated, so muting avoids unnecessary or unsafe interruptions.",0.86,message_0159;message_0207;message_0208
-msg_055,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0166;message_0165
-msg_102,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0371;message_0230;message_0268
-msg_080,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0216;message_0130;message_0190
-msg_093,digest,payment,The message appears useful but not critical enough to bypass the user's quiet hours.,0.78,message_0347;message_0348
+msg_076,mute,business_update,Repeated low-value patterns for this user suggest muting to reduce notification noise.,0.88,message_0159;message_0207;message_0208
+msg_055,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.72,message_0166;message_0165
+msg_102,digest,personal,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0371;message_0230;message_0268
+msg_080,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.75,message_0216;message_0130;message_0190
+msg_093,digest,payment,The message appears useful but not critical enough to bypass the user's quiet hours.,0.77,message_0347;message_0348
 msg_034,mute,greeting,The message has moderate relevance and is better suited for batched review.,0.82,message_0013;message_0123;message_0171
 msg_035,digest,business_update,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0125;message_0281;message_0283
-msg_101,digest,personal,The message appears useful but not critical enough to bypass the user's quiet hours.,0.79,message_0268;message_0370;message_0229
-msg_041,digest,business_update,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.73,message_0138;message_0137;message_0106
+msg_101,digest,personal,The message appears useful but not critical enough to bypass the user's quiet hours.,0.77,message_0268;message_0370;message_0229
+msg_041,digest,business_update,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.72,message_0138;message_0137;message_0106
 msg_011,mute,greeting,The message has moderate relevance and is better suited for batched review.,0.85,message_0123;message_0171;message_0077
 msg_110,mute,scam,Suspicious scam-like patterns and risk signals indicate this should be muted for safety.,0.98,message_0238;message_0381
-msg_095,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.87,none
-msg_074,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0204;message_0358;message_0203
+msg_095,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.84,none
+msg_074,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.78,message_0204;message_0358;message_0203
 msg_073,notify,urgent,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0202;message_0184;message_0201
 msg_054,digest,payment,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.78,message_0164;message_0163;message_0358
-msg_068,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.76,message_0191;message_0192;message_0289
-msg_100,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.98,message_0362;message_0117;message_0249
-msg_062,digest,event,The message appears useful but not critical enough to bypass the user's quiet hours.,0.80,message_0043;message_0029;message_0044
-msg_096,digest,personal,The message has moderate relevance and is better suited for batched review.,0.66,none
-msg_043,mute,forward,The message has moderate relevance and is better suited for batched review.,0.87,message_0030;message_0001;message_0129
-msg_077,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.95,message_0037;message_0403;message_0255
-msg_081,notify,personal,The message has moderate relevance and is better suited for batched review.,0.70,message_0217;message_0359
-msg_025,notify,business_update,The message has moderate relevance and is better suited for batched review.,0.83,message_0105;message_0239;message_0004
+msg_068,digest,event,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.74,message_0191;message_0192;message_0289
+msg_100,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.99,message_0362;message_0117;message_0249
+msg_062,digest,event,The message appears useful but not critical enough to bypass the user's quiet hours.,0.79,message_0043;message_0029;message_0044
+msg_096,digest,personal,The message has moderate relevance and is better suited for batched review.,0.63,none
+msg_043,mute,forward,The message has moderate relevance and is better suited for batched review.,0.86,message_0030;message_0001;message_0129
+msg_077,notify,event,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0037;message_0403;message_0255
+msg_081,notify,personal,The message has moderate relevance and is better suited for batched review.,0.71,message_0217;message_0359
+msg_025,notify,business_update,The message has moderate relevance and is better suited for batched review.,0.84,message_0105;message_0239;message_0004
 msg_084,digest,unknown,Similar historical messages suggest this is relevant but can be reviewed later in a digest.,0.60,message_0220
-msg_022,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.96,message_0099;message_0100;message_0151
+msg_022,notify,payment,"This is time-sensitive and relevant, so interrupting now is likely useful for the user.",0.97,message_0099;message_0100;message_0151

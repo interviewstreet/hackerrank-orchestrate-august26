@@ -3,12 +3,28 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import os
 import re
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, time
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+try:
+	from PIL import Image
+except ImportError:
+	Image = None
+
+try:
+	import pytesseract
+except ImportError:
+	pytesseract = None
+
+try:
+	from faster_whisper import WhisperModel
+except ImportError:
+	WhisperModel = None
 
 
 ALLOWED_ACTIONS = {"notify", "digest", "mute"}
@@ -36,6 +52,9 @@ OUTPUT_COLUMNS = [
 
 NOTIFY_PRIORITY_GROUP_TYPES = {"coworker", "school_group", "family", "extended_family"}
 LOW_VALUE_MUTE_TYPES = {"promotion", "forward", "greeting"}
+ENABLE_MEDIA_OCR_ENV = "ENABLE_MEDIA_OCR"
+ENABLE_MEDIA_ASR_ENV = "ENABLE_MEDIA_ASR"
+ASR_MODEL_SIZE_ENV = "ASR_MODEL_SIZE"
 
 
 SCAM_PATTERNS = [
@@ -257,6 +276,7 @@ class SignalBundle:
 	risk_score: float
 	urgency_score: float
 	utility_score: float
+	repetition_score: float
 	confidence: float
 	reason: str
 	evidence_ids: List[str]
@@ -290,6 +310,8 @@ class Router:
 		self.user_business_history = load_csv(dataset_dir / "user_business_history.csv")
 		self.message_history = load_csv(dataset_dir / "message_history.csv")
 		self.message_events = load_csv(dataset_dir / "message_events.csv")
+		self.images = load_csv(dataset_dir / "images.csv")
+		self.voice_notes = load_csv(dataset_dir / "voice_notes.csv")
 		self.daily_summary = load_csv(dataset_dir / "daily_notification_summary.csv")
 
 		self.users_by_id = {row["user_id"]: row for row in self.users}
@@ -303,6 +325,18 @@ class Router:
 			(row.get("user_id", ""), row.get("business_id", "")): row for row in self.user_business_history
 		}
 		self.events_by_message = {row.get("message_id", ""): row for row in self.message_events}
+		self.image_path_by_id = {
+			_safe_str(row.get("image_id")): _safe_str(row.get("file_path")) for row in self.images
+		}
+		self.voice_path_by_id = {
+			_safe_str(row.get("voice_note_id")): _safe_str(row.get("file_path")) for row in self.voice_notes
+		}
+
+		self.enable_media_ocr = os.getenv(ENABLE_MEDIA_OCR_ENV, "1") == "1"
+		self.enable_media_asr = os.getenv(ENABLE_MEDIA_ASR_ENV, "1") == "1"
+		self.asr_model_size = os.getenv(ASR_MODEL_SIZE_ENV, "base")
+		self._asr_model = None
+		self._media_text_cache: Dict[Tuple[str, str], str] = {}
 
 		self.user_behavior = self._build_user_behavior()
 		self.history_by_user = defaultdict(list)
@@ -351,6 +385,89 @@ class Router:
 			row_copy["_event"] = event
 			row_copy["_derived_type"] = self._classify_message_type(row_copy)
 			self.history_by_user[user_id].append(row_copy)
+
+	def _resolve_media_path(self, relative_path: str) -> Optional[Path]:
+		rel_path = _safe_str(relative_path)
+		if not rel_path:
+			return None
+		candidate = (self.dataset_dir / rel_path).resolve()
+		if candidate.exists():
+			return candidate
+		candidate_alt = (self.dataset_dir.parent / rel_path).resolve()
+		if candidate_alt.exists():
+			return candidate_alt
+		return None
+
+	def _extract_image_text(self, media_id: str) -> str:
+		if not self.enable_media_ocr:
+			return ""
+		if Image is None or pytesseract is None:
+			return ""
+		rel_path = self.image_path_by_id.get(media_id, "")
+		media_path = self._resolve_media_path(rel_path)
+		if media_path is None:
+			return ""
+		try:
+			with Image.open(media_path) as image_obj:
+				return _safe_str(pytesseract.image_to_string(image_obj))
+		except Exception:
+			return ""
+
+	def _get_asr_model(self):
+		if self._asr_model is not None:
+			return self._asr_model
+		if not self.enable_media_asr or WhisperModel is None:
+			return None
+		try:
+			# CPU int8 keeps inference lightweight enough for local hackathon runs.
+			self._asr_model = WhisperModel(self.asr_model_size, device="cpu", compute_type="int8")
+		except Exception:
+			# Disable ASR for this run if model bootstrap fails.
+			self.enable_media_asr = False
+			self._asr_model = None
+		return self._asr_model
+
+	def _extract_voice_text(self, media_id: str) -> str:
+		model = self._get_asr_model()
+		if model is None:
+			return ""
+		rel_path = self.voice_path_by_id.get(media_id, "")
+		media_path = self._resolve_media_path(rel_path)
+		if media_path is None:
+			return ""
+		try:
+			segments, _ = model.transcribe(str(media_path), beam_size=1)
+			combined = " ".join(segment.text.strip() for segment in segments if _safe_str(segment.text))
+			return _safe_str(combined)
+		except Exception:
+			return ""
+
+	def _extract_media_text(self, row: Dict[str, str]) -> str:
+		media_type = _safe_str(row.get("media_type")).lower()
+		media_id = _safe_str(row.get("media_id"))
+		if not media_type or not media_id:
+			return ""
+
+		cache_key = (media_type, media_id)
+		if cache_key in self._media_text_cache:
+			return self._media_text_cache[cache_key]
+
+		media_text = ""
+		if media_type == "image":
+			media_text = self._extract_image_text(media_id)
+		elif media_type == "voice":
+			media_text = self._extract_voice_text(media_id)
+
+		self._media_text_cache[cache_key] = media_text
+		return media_text
+
+	def _enrich_row_with_media_text(self, row: Dict[str, str]) -> Dict[str, str]:
+		row_copy = dict(row)
+		base_text = _safe_str(row_copy.get("message_text"))
+		media_text = self._extract_media_text(row_copy)
+		if media_text:
+			row_copy["message_text"] = f"{base_text}\n{media_text}".strip() if base_text else media_text
+		return row_copy
 
 	def _classify_message_type(self, row: Dict[str, str]) -> str:
 		text = _safe_str(row.get("message_text")).lower()
@@ -616,6 +733,59 @@ class Router:
 
 		return clamp(score)
 
+	def _repetition_score(self, row: Dict[str, str], message_type: str) -> float:
+		user_id = _safe_str(row.get("user_id"))
+		conv_type = _safe_str(row.get("conversation_type"))
+		group_id = _safe_str(row.get("group_id"))
+		business_id = _safe_str(row.get("business_id"))
+		sender_user_id = _safe_str(row.get("sender_user_id"))
+		text_tokens = _tokenize(_safe_str(row.get("message_text")))
+
+		history = self.history_by_user.get(user_id, [])
+		if not history:
+			return 0.0
+
+		relevant_hits = 0
+		dismissed_hits = 0
+		reported_hits = 0
+		similar_hits = 0
+
+		for h in history:
+			matches_channel = False
+			if _safe_str(h.get("conversation_type")) == conv_type:
+				matches_channel = True
+			if group_id and _safe_str(h.get("group_id")) == group_id:
+				matches_channel = True
+			if business_id and _safe_str(h.get("business_id")) == business_id:
+				matches_channel = True
+			if sender_user_id and _safe_str(h.get("sender_user_id")) == sender_user_id:
+				matches_channel = True
+			if not matches_channel:
+				continue
+
+			relevant_hits += 1
+			event = h.get("_event", {})
+			if _safe_int(event.get("notification_dismissed")) == 1:
+				dismissed_hits += 1
+			if _safe_int(event.get("message_reported")) == 1:
+				reported_hits += 1
+
+			h_tokens = _tokenize(_safe_str(h.get("message_text")))
+			if text_tokens and h_tokens and len(text_tokens.intersection(h_tokens)) >= 2:
+				similar_hits += 1
+
+		if relevant_hits == 0:
+			return 0.0
+
+		dismiss_ratio = dismissed_hits / relevant_hits
+		report_ratio = reported_hits / relevant_hits
+		similar_ratio = similar_hits / relevant_hits
+
+		score = 0.45 * dismiss_ratio + 0.35 * similar_ratio + 0.2 * report_ratio
+		if message_type in {"promotion", "forward", "greeting"}:
+			score += 0.12
+		return clamp(score)
+
 	def _select_evidence(self, row: Dict[str, str], predicted_type: str) -> List[str]:
 		user_id = _safe_str(row.get("user_id"))
 		history = self.history_by_user.get(user_id, [])
@@ -671,6 +841,7 @@ class Router:
 		risk: float,
 		urgency: float,
 		utility: float,
+		repetition: float,
 		has_evidence: bool,
 		in_dnd: bool,
 	) -> str:
@@ -680,6 +851,8 @@ class Router:
 			return "Suspicious scam-like patterns and risk signals indicate this should be muted for safety."
 		if action == "mute" and message_type == "promotion":
 			return "This appears promotional and low-value for the user based on prior engagement patterns."
+		if action == "mute" and repetition >= 0.65:
+			return "Repeated low-value patterns for this user suggest muting to reduce notification noise."
 		if action == "notify" and message_type in {"urgent", "payment", "event"}:
 			return "This is time-sensitive and relevant, so interrupting now is likely useful for the user."
 		if action == "notify" and conv_type == "personal":
@@ -691,25 +864,28 @@ class Router:
 
 		if risk >= 0.65:
 			return "Risk indicators are elevated, so muting avoids unnecessary or unsafe interruptions."
+		if repetition >= 0.6 and urgency < 0.55:
+			return "Similar messages were frequently ignored, so this is better handled without immediate interruption."
 		if urgency >= 0.65 and utility >= 0.5:
 			return "Urgency and user relevance are high, so immediate notification is appropriate."
 		return "The message has moderate relevance and is better suited for batched review."
 
 	def _decide(self, row: Dict[str, str]) -> SignalBundle:
-		user_id = _safe_str(row.get("user_id"))
+		row_ctx = self._enrich_row_with_media_text(row)
+		user_id = _safe_str(row_ctx.get("user_id"))
 		behavior = self.user_behavior.get(user_id, UserBehavior())
-		created_at = _parse_dt(row.get("created_at"))
+		created_at = _parse_dt(row_ctx.get("created_at"))
 		in_dnd = _within_dnd(created_at, behavior.dnd_window)
-		row_text = _safe_str(row.get("message_text")).lower()
 
-		message_type = self._classify_message_type(row)
-		risk = self._risk_score(row, message_type)
-		urgency = self._urgency_score(row, message_type)
-		utility = self._utility_score(row, message_type)
-		forwarded_count = _safe_int(row.get("forwarded_count"))
+		message_type = self._classify_message_type(row_ctx)
+		risk = self._risk_score(row_ctx, message_type)
+		urgency = self._urgency_score(row_ctx, message_type)
+		utility = self._utility_score(row_ctx, message_type)
+		repetition = self._repetition_score(row_ctx, message_type)
+		forwarded_count = _safe_int(row_ctx.get("forwarded_count"))
 
-		group_id = _safe_str(row.get("group_id"))
-		conv_type = _safe_str(row.get("conversation_type")).lower()
+		group_id = _safe_str(row_ctx.get("group_id"))
+		conv_type = _safe_str(row_ctx.get("conversation_type")).lower()
 		group_muted = False
 		group_type = ""
 		sender_role = ""
@@ -717,7 +893,7 @@ class Router:
 			gm = self.group_member_lookup.get((group_id, user_id), {})
 			group_muted = _safe_int(gm.get("group_muted_by_user")) == 1
 			group_type = _safe_str(self.groups_by_id.get(group_id, {}).get("group_type")).lower()
-			sender_user_id = _safe_str(row.get("sender_user_id"))
+			sender_user_id = _safe_str(row_ctx.get("sender_user_id"))
 			sender_role = _safe_str(self.group_member_lookup.get((group_id, sender_user_id), {}).get("role")).lower()
 
 		action = "digest"
@@ -729,6 +905,8 @@ class Router:
 			action = "mute"
 		elif message_type == "forward" and (forwarded_count >= 10 or utility < 0.4):
 			action = "mute"
+		elif repetition >= 0.72 and urgency < 0.6 and message_type not in {"urgent", "payment"}:
+			action = "mute"
 		elif group_muted and message_type in LOW_VALUE_MUTE_TYPES:
 			action = "mute"
 		elif conv_type == "business" and message_type == "business_update" and urgency >= 0.55 and utility >= 0.45 and risk < 0.5:
@@ -739,11 +917,13 @@ class Router:
 			action = "notify"
 		elif conv_type == "group" and message_type == "urgent" and group_type in NOTIFY_PRIORITY_GROUP_TYPES and urgency >= 0.6 and risk < 0.6:
 			action = "notify"
-		elif self._should_notify_direct_group_mention(row, message_type, risk):
+		elif self._should_notify_direct_group_mention(row_ctx, message_type, risk):
 			action = "notify"
-		elif self._should_notify_group_voice(row, message_type, group_muted, sender_role, risk):
+		elif self._should_notify_group_voice(row_ctx, message_type, group_muted, sender_role, risk):
 			action = "notify"
 		elif in_dnd and urgency < 0.8:
+			action = "digest"
+		elif repetition >= 0.58 and urgency < 0.65 and risk < 0.65:
 			action = "digest"
 		elif urgency >= 0.7 and utility >= 0.45 and risk < 0.55:
 			action = "notify"
@@ -755,7 +935,7 @@ class Router:
 		if action == "mute" and message_type == "unknown":
 			message_type = "spam"
 
-		evidence = self._select_evidence(row, message_type)
+		evidence = self._select_evidence(row_ctx, message_type)
 
 		confidence = 0.58
 		if action == "mute" and message_type in {"scam", "spam"}:
@@ -770,7 +950,7 @@ class Router:
 			confidence = 0.66
 
 		# Confidence softening avoids overconfidence on sparse or ambiguous signals.
-		if not _safe_str(row.get("message_text")) and _safe_str(row.get("media_type")) in {"image", "voice"}:
+		if not _safe_str(row.get("message_text")) and _safe_str(row_ctx.get("media_type")) in {"image", "voice"}:
 			confidence -= 0.08
 		if in_dnd and action == "digest":
 			confidence += 0.04
@@ -779,16 +959,18 @@ class Router:
 		# Blend score signals into calibrated confidence with small linear nudges.
 		confidence += 0.06 * (urgency - 0.5)
 		confidence += 0.06 * (utility - 0.5)
+		confidence += 0.05 * (repetition - 0.5) * (1 if action in {"mute", "digest"} else -1)
 		confidence += 0.04 * (risk - 0.5) * (1 if action == "mute" else -1)
 		confidence = clamp(confidence)
 
 		reason = self._compose_reason(
 			action=action,
 			message_type=message_type,
-			row=row,
+			row=row_ctx,
 			risk=risk,
 			urgency=urgency,
 			utility=utility,
+			repetition=repetition,
 			has_evidence=bool(evidence),
 			in_dnd=in_dnd,
 		)
@@ -799,6 +981,7 @@ class Router:
 			risk_score=risk,
 			urgency_score=urgency,
 			utility_score=utility,
+			repetition_score=repetition,
 			confidence=confidence,
 			reason=reason,
 			evidence_ids=evidence,
