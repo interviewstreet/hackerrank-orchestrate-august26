@@ -1,0 +1,34 @@
+# Core dependencies
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# LLM APIs (to be used in Phase 2+)
+openai>=1.0.0
+anthropic>=0.20.0
+
+# Embeddings and NLP (to be used in Phase 2+)
+sentence-transformers>=2.2.0
+
+# Image processing (to be used in Phase 3)
+Pillow>=10.0.0
+pytesseract>=0.3.10
+
+# Audio processing (to be used in Phase 3)
+openai-whisper>=20230918
+
+# ML utilities
+scikit-learn>=1.3.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# Type checking (dev)
+mypy>=1.5.0
