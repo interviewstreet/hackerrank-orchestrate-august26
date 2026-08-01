@@ -163,3 +163,59 @@ Before submitting, confirm:
 - `output.csv` has one row per row in `dataset/messages.csv`.
 - `output.csv` has the exact required columns in the exact required order.
 - Your runnable code and setup instructions are included in `code.zip`.
+
+---
+
+## GitHub Pages Deployment
+
+This repository includes a project showcase website for GitHub Pages.
+
+### Deploy the Website
+
+1. **Commit the website files:**
+
+   ```bash
+   git add index.html style.css script.js favicon.svg robots.txt sitemap.xml assets/
+   git commit -m "feat: add GitHub Pages project showcase"
+   ```
+
+2. **Push to the repository:**
+
+   ```bash
+   git push origin agentic-router
+   ```
+
+3. **Merge to main (after judging or when ready):**
+
+   ```bash
+   git checkout main
+   git merge agentic-router
+   git push origin main
+   ```
+
+4. **Enable GitHub Pages:**
+
+   - Go to **Settings** → **Pages**
+   - Under **Source**, select **Deploy from a branch**
+   - Choose **main** branch and **/ (root)** folder
+   - Click **Save**
+
+5. **Access the website:**
+
+   ```
+   https://sanjay7127.github.io/hackerrank-orchestrate-august26/
+   ```
+
+### Website Files
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Main webpage |
+| `style.css` | Dark theme, glassmorphism, animations |
+| `script.js` | Scroll animations, counters, navigation |
+| `favicon.svg` | Browser favicon |
+| `robots.txt` | SEO crawling rules |
+| `sitemap.xml` | SEO sitemap |
+| `assets/` | SVG illustrations and icons |
+
+The website does not expose source code, implementation details, or datasets.
