@@ -1,3 +1,14 @@
+"""Retrieve relevant, recipient-scoped historical messages.
+
+Retrieval follows two stages:
+
+1. enforce privacy and temporal eligibility rules; then
+2. rank the remaining history by transparent relevance features.
+
+Historical reactions are treated as noisy evidence about recipient preference,
+not as ground-truth labels and not as authority over clear safety decisions.
+"""
+
 from __future__ import annotations
 
 from collections import defaultdict
@@ -7,6 +18,8 @@ from context_builder import parse_bool, parse_int
 from schemas import DatasetBundle, EvidenceCandidate, EvidenceResult, HistoricalRecord, MessageRecord
 from text_similarity import tfidf_cosine_similarities
 
+# Retrieval is intentionally bounded: the output contract should contain only a
+# few strong examples, while traces retain a few extra candidates for debugging.
 MAX_SELECTED_EVIDENCE = 3
 MAX_TRACE_CANDIDATES = 5
 MIN_RELEVANCE_SCORE = 0.55
@@ -15,6 +28,8 @@ RECENCY_HALF_LIFE_DAYS = 90.0
 
 
 def _source_match(incoming: MessageRecord, historical: MessageRecord) -> float:
+    """Score whether two messages came from the same business, group or sender."""
+
     if incoming.business_id and incoming.business_id == historical.business_id:
         return 1.0
     if incoming.group_id and incoming.group_id == historical.group_id:
@@ -28,6 +43,12 @@ def _source_match(incoming: MessageRecord, historical: MessageRecord) -> float:
 
 
 def _reaction_signal(record: HistoricalRecord) -> tuple[str, float]:
+    """Map observed behaviour to bounded notify/digest/mute support.
+
+    These mappings are heuristics. For example, a dismissal may suggest lower
+    value, but it does not prove that every similar future message should mute.
+    """
+
     event = record.event
     opened = parse_bool(event.get("message_opened"))
     replied = parse_bool(event.get("message_replied"))
@@ -54,6 +75,8 @@ def _reaction_signal(record: HistoricalRecord) -> tuple[str, float]:
 
 
 def _recency_score(incoming_at: datetime, historical_at: datetime) -> float:
+    """Apply exponential time decay so recent equivalent evidence ranks higher."""
+
     age_days = max(0.0, (incoming_at - historical_at).total_seconds() / 86400.0)
     return 0.5 ** (age_days / RECENCY_HALF_LIFE_DAYS)
 
@@ -67,7 +90,10 @@ def _relevance_score(
     reaction_strength: float,
     recency_score: float,
 ) -> float:
+    """Combine inspectable ranking features into one bounded relevance score."""
+
     if has_query_text:
+        # When content exists, semantic similarity is the strongest signal.
         score = (
             0.45 * text_similarity
             + 0.30 * source_match
@@ -76,6 +102,8 @@ def _relevance_score(
             + 0.05 * recency_score
         )
     else:
+        # Blank media messages cannot be compared lexically yet, so same-source
+        # history is weighted more heavily until multimodal normalization exists.
         score = (
             0.55 * source_match
             + 0.15 * conversation_match
@@ -86,6 +114,8 @@ def _relevance_score(
 
 
 def _eligible_history(bundle: DatasetBundle, incoming: MessageRecord) -> list[HistoricalRecord]:
+    """Apply hard privacy and temporal boundaries before any ranking occurs."""
+
     return [
         record
         for record in bundle.historical_records
@@ -96,6 +126,8 @@ def _eligible_history(bundle: DatasetBundle, incoming: MessageRecord) -> list[Hi
 
 
 def retrieve_evidence(bundle: DatasetBundle, incoming: MessageRecord) -> EvidenceResult:
+    """Return ranked candidates, selected IDs and bounded action support."""
+
     eligible = _eligible_history(bundle, incoming)
     if not eligible:
         return EvidenceResult(support_scores={"notify": 0.0, "digest": 0.0, "mute": 0.0})
@@ -107,6 +139,8 @@ def retrieve_evidence(bundle: DatasetBundle, incoming: MessageRecord) -> Evidenc
     candidates: list[EvidenceCandidate] = []
     has_query_text = bool(incoming.message_text.strip())
 
+    # Keep every score component in the candidate so the ranking is auditable
+    # from the JSONL trace rather than hidden inside a single opaque number.
     for record, text_similarity in zip(eligible, similarities, strict=True):
         source_match = _source_match(incoming, record.message)
         conversation_match = float(incoming.conversation_type == record.message.conversation_type)
@@ -145,6 +179,8 @@ def retrieve_evidence(bundle: DatasetBundle, incoming: MessageRecord) -> Evidenc
         reverse=True,
     )
 
+    # Evidence is optional. Thresholds prevent unrelated history from being
+    # emitted merely because every message must have a top-ranked candidate.
     selected: list[EvidenceCandidate] = []
     for candidate in candidates:
         if candidate.relevance_score < MIN_RELEVANCE_SCORE:
@@ -155,6 +191,8 @@ def retrieve_evidence(bundle: DatasetBundle, incoming: MessageRecord) -> Evidenc
         if len(selected) == MAX_SELECTED_EVIDENCE:
             break
 
+    # Convert selected reactions into action support. The router decides how
+    # much authority this support receives; retrieval itself does not route.
     support_scores: defaultdict[str, float] = defaultdict(float)
     signal_to_action = {
         "notify_support": "notify",
@@ -177,6 +215,7 @@ def retrieve_evidence(bundle: DatasetBundle, incoming: MessageRecord) -> Evidenc
         if ordered_support[0][1] - runner_up >= 0.15:
             dominant_action = ordered_support[0][0]
 
+    # Conflicting history should reduce certainty rather than force a majority.
     conflicting = sum(score >= 0.35 for score in rounded_support.values()) >= 2
     return EvidenceResult(
         candidates=tuple(candidates[:MAX_TRACE_CANDIDATES]),
