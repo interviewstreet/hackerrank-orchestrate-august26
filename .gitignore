@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime artifacts
+*.log
+routing-handoff.jsonl
+
+# Local env
+.env

@@ -1,0 +1,20 @@
+[project]
+name = "hackerrank-orchestrate-router"
+version = "0.1.0"
+description = "Provider-neutral Message Notification Router for the HackerRank Orchestrate hackathon."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = ["code"]
+
+[tool.uv]
+package = false

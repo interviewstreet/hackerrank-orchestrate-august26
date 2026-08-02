@@ -72,6 +72,87 @@ You may use any language or runtime. Python, JavaScript, and TypeScript are all 
 
 ---
 
+## Getting Started
+
+This repository ships a provider-neutral Python 3.11 CLI: standard-library `argparse` only, zero
+runtime dependencies. There is no LLM/OCR/ASR integration or queue/broker wiring — media messages are
+validated (file exists, resolves through the correct catalog) but their content evaluation is
+explicitly deferred and stated as such in each record's `reason`, never guessed at.
+
+### First-run commands
+
+```bash
+# Install project + dev dependencies (creates/updates .venv) using uv
+uv sync
+
+# Confirm the resolved interpreter satisfies requires-python = ">=3.11"
+uv run python --version
+
+# Run the full test suite
+uv run pytest
+
+# CLI help
+uv run python code/main.py --help
+```
+
+No provider credentials, API keys, or network access are read or required. Only the participant-facing
+files under `dataset/` (see Repository Layout above) are used or referenced; organizer-only files are
+out of scope.
+
+### CLI usage
+
+Validate the dataset contract only (no output written):
+
+```bash
+uv run python code/main.py validate --dataset-path dataset
+```
+
+Run ingestion, validation, deterministic evaluation, and write `output.csv`:
+
+```bash
+uv run python code/main.py run --dataset-path dataset
+```
+
+By default `run` writes `output.csv` to the current working directory and refuses to overwrite an
+existing file at that path (or an explicitly passed `--output-path`). Pass `--overwrite` to replace it
+intentionally:
+
+```bash
+uv run python code/main.py run --dataset-path dataset --output-path output.csv --overwrite
+```
+
+Optional flags:
+
+```bash
+uv run python code/main.py run \
+  --dataset-path dataset \
+  --output-path output.csv \
+  --policy-file policy.json \            # optional per-user action overrides (JSON)
+  --routing-handoff-path handoff.jsonl \  # optional broker-neutral JSONL routing handoff
+  --log-file router.log \                # optional application log file (in addition to stderr)
+  --verbose \                             # more detailed diagnostics
+  --overwrite                             # allow replacing an existing output/handoff target
+```
+
+Notes:
+
+- The CLI never prints CSV/JSONL record content to stdout; stdout is reserved for `--help`. Diagnostics
+  go to stderr and, if requested, `--log-file`.
+- Invalid CLI usage (missing/unknown arguments) exits `2`. A dataset/policy/output contract failure
+  exits non-zero with a concise, redacted diagnostic — never a Python traceback.
+- `validate` never writes any output artifact. `run` performs input validation first; a fatal
+  validation error stops the run before anything is written.
+- If a requested output or handoff target already exists, `run` rejects before doing any evaluation or
+  writing, unless `--overwrite` is passed.
+- The optional routing handoff (`--routing-handoff-path`) is a broker-neutral JSONL file for a future
+  queue processor. It never replaces `output.csv` and never contains raw message text, raw media
+  content/IDs, or organizer-only labels — only safe, bounded, already-classified fields.
+- This is a provider-neutral, offline evaluation: no image/voice content understanding (OCR/ASR/vision)
+  is performed. Media messages are validated structurally and their content evaluation is reported as
+  deferred in the record's `reason`, not fabricated.
+
+---
+
 ## Requirements
 
 Your solution must:
