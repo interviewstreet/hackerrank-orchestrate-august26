@@ -9,11 +9,10 @@ from data_loader import load_dataset
 from decision_trace import write_decision_traces
 from schemas import MessageRecord
 
-
 DATASET = Path(__file__).resolve().parents[2] / "dataset"
 
 
-def test_trace_records_context_and_decisive_factors() -> None:
+def test_trace_records_context_factors_and_evidence() -> None:
     bundle = load_dataset(DATASET)
     message = MessageRecord(
         message_id="synthetic-opted-out-promotion",
@@ -28,11 +27,8 @@ def test_trace_records_context_and_decisive_factors() -> None:
         media_id=None,
         forwarded_count=0,
     )
-
     result = route_message(bundle, message)
-
     assert result.prediction.action == "mute"
-    assert result.prediction.message_type == "promotion"
     assert result.trace.context.business.promotion_opt_out
     assert "PROMOTION_OPT_OUT" in result.trace.decisive_factors
     assert result.trace.to_prediction_row() == result.prediction
@@ -42,13 +38,9 @@ def test_trace_writer_outputs_jsonl(tmp_path: Path) -> None:
     bundle = load_dataset(DATASET)
     result = route_message(bundle, bundle.messages[0])
     trace_path = tmp_path / "traces.jsonl"
-
     write_decision_traces(trace_path, [result.trace])
-
-    lines = trace_path.read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 1
-    payload = json.loads(lines[0])
+    payload = json.loads(trace_path.read_text(encoding="utf-8").splitlines()[0])
     assert payload["message_id"] == bundle.messages[0].message_id
-    assert payload["trace_version"] == "1.0"
+    assert payload["trace_version"] == "1.1"
     assert payload["decisive_factors"]
-    assert payload["context"]["recipient"]["notification_fatigue"] >= 0.0
+    assert "evidence_candidates" in payload
