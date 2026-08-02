@@ -6,6 +6,7 @@ from openai_media_provider import (
     _openai_error_detail,
     _parse_image_response,
     _prepared_audio_path,
+    _response_text_and_detail,
 )
 
 DATASET = Path(__file__).resolve().parents[2] / "dataset"
@@ -25,6 +26,38 @@ def test_parse_image_response_keeps_plain_text_fallback() -> None:
     assert text == "Poster advertises a weekend sale"
     assert quality == 0.70
     assert details is None
+
+
+def test_response_text_falls_back_to_output_content() -> None:
+    response = {
+        "output_text": "",
+        "status": "completed",
+        "output": [
+            {
+                "content": [
+                    {"type": "output_text", "text": '{"text":"Consent form","quality":0.9}'}
+                ]
+            }
+        ],
+    }
+    text, detail = _response_text_and_detail(response)
+    assert "Consent form" in text
+    assert detail == "status=completed"
+
+
+def test_empty_image_response_reports_incomplete_reason() -> None:
+    response = {
+        "output_text": "",
+        "status": "incomplete",
+        "incomplete_details": {"reason": "max_output_tokens"},
+        "usage": {"output_tokens_details": {"reasoning_tokens": 600}},
+        "output": [],
+    }
+    text, detail = _response_text_and_detail(response)
+    assert text == ""
+    assert "status=incomplete" in detail
+    assert "incomplete_reason=max_output_tokens" in detail
+    assert "reasoning_tokens=600" in detail
 
 
 def test_insufficient_quota_error_explains_api_billing_scope(monkeypatch) -> None:
