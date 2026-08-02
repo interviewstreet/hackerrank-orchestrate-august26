@@ -1,3 +1,10 @@
+"""System-level evaluation against the solved sample messages.
+
+The evaluator uses the same prediction path as the real batch run. It reports
+classification/routing quality, confidence diagnostics and evidence retrieval
+quality without adding sample-specific shortcuts to the router.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -17,6 +24,8 @@ def _accuracy(expected: list[str], predicted: list[str]) -> float:
 
 
 def _macro_f1(expected: list[str], predicted: list[str], labels: set[str]) -> float:
+    """Average per-label F1 so common classes cannot dominate the result."""
+
     scores: list[float] = []
     for label in sorted(labels):
         tp = sum(e == label and p == label for e, p in zip(expected, predicted, strict=True))
@@ -58,6 +67,9 @@ def main() -> int:
 
     action_accuracy = _accuracy(expected_actions, predicted_actions)
     type_accuracy = _accuracy(expected_types, predicted_types)
+
+    # Joint correctness is intentionally strict: both the routing action and
+    # semantic message type must be right for the prediction to count.
     joint_correct = [
         action_expected == action_predicted and type_expected == type_predicted
         for action_expected, action_predicted, type_expected, type_predicted in zip(
@@ -65,7 +77,14 @@ def main() -> int:
         )
     ]
     joint_accuracy = sum(joint_correct) / len(joint_correct)
-    brier = sum((prediction.confidence - float(correct)) ** 2 for prediction, correct in zip(predictions, joint_correct, strict=True)) / len(predictions)
+
+    # The Brier-style diagnostic penalizes confident wrong joint predictions.
+    # Current confidence values are still heuristic, so treat this as a trend
+    # metric rather than formal statistical calibration.
+    brier = sum(
+        (prediction.confidence - float(correct)) ** 2
+        for prediction, correct in zip(predictions, joint_correct, strict=True)
+    ) / len(predictions)
     rmse = sqrt(brier)
 
     print(f"Samples: {len(predictions)}")
@@ -83,6 +102,9 @@ def main() -> int:
     print(f"Joint Brier score:     {brier:.3f}")
     print(f"Joint confidence RMSE: {rmse:.3f}")
 
+    # Evidence has its own evaluation because a correct action can still cite
+    # weak history, and a good retriever may return a relevant subset rather
+    # than the exact reference set supplied by the sample.
     expected_evidence = [
         tuple() if row["evidence_message_ids"] == "none" else tuple(row["evidence_message_ids"].split(";"))
         for row in bundle.sample_rows
