@@ -7,15 +7,57 @@ from typing import Iterable
 from config import ALLOWED_ACTIONS, ALLOWED_MESSAGE_TYPES, OUTPUT_COLUMNS
 from schemas import DatasetBundle, PredictionRow
 
+MAX_EVIDENCE_IDS = 3
+
 
 class OutputValidationError(ValueError):
     """Raised when predictions do not satisfy the submission contract."""
+
+
+def _validate_evidence_ids(
+    prediction: PredictionRow,
+    valid_evidence_ids: set[str],
+    bundle: DatasetBundle | None,
+) -> None:
+    evidence_ids = prediction.evidence_message_ids
+    if len(evidence_ids) > MAX_EVIDENCE_IDS:
+        raise OutputValidationError(
+            f"Too many evidence IDs for {prediction.message_id}: {len(evidence_ids)}"
+        )
+    if len(evidence_ids) != len(set(evidence_ids)):
+        raise OutputValidationError(f"Duplicate evidence IDs for {prediction.message_id}")
+
+    invalid_evidence = set(evidence_ids) - valid_evidence_ids
+    if invalid_evidence:
+        raise OutputValidationError(
+            f"Unknown evidence IDs for {prediction.message_id}: {sorted(invalid_evidence)}"
+        )
+
+    if bundle is None or not evidence_ids:
+        return
+
+    incoming_by_id = {message.message_id: message for message in bundle.messages}
+    incoming = incoming_by_id.get(prediction.message_id)
+    if incoming is None:
+        return
+
+    for evidence_id in evidence_ids:
+        historical = bundle.history_by_id[evidence_id].message
+        if historical.user_id != incoming.user_id:
+            raise OutputValidationError(
+                f"Cross-user evidence for {prediction.message_id}: {evidence_id}"
+            )
+        if historical.created_at >= incoming.created_at:
+            raise OutputValidationError(
+                f"Future evidence for {prediction.message_id}: {evidence_id}"
+            )
 
 
 def validate_predictions(
     predictions: Iterable[PredictionRow],
     expected_message_ids: Iterable[str],
     valid_evidence_ids: set[str],
+    bundle: DatasetBundle | None = None,
 ) -> list[PredictionRow]:
     predictions = list(predictions)
     expected_ids = list(expected_message_ids)
@@ -39,11 +81,7 @@ def validate_predictions(
             raise OutputValidationError(f"Blank reason for {prediction.message_id}")
         if not 0.0 <= prediction.confidence <= 1.0:
             raise OutputValidationError(f"Confidence outside 0-1 for {prediction.message_id}")
-        invalid_evidence = set(prediction.evidence_message_ids) - valid_evidence_ids
-        if invalid_evidence:
-            raise OutputValidationError(
-                f"Unknown evidence IDs for {prediction.message_id}: {sorted(invalid_evidence)}"
-            )
+        _validate_evidence_ids(prediction, valid_evidence_ids, bundle)
 
     return predictions
 
@@ -84,10 +122,17 @@ def validate_output_file(path: str | Path, bundle: DatasetBundle) -> None:
             raise OutputValidationError(f"Invalid confidence in output file: {row}") from exc
         if not 0.0 <= confidence <= 1.0:
             raise OutputValidationError(f"Confidence outside 0-1 in output file: {row}")
-        evidence = row["evidence_message_ids"].strip()
-        if not evidence:
+
+        evidence_raw = row["evidence_message_ids"].strip()
+        if not evidence_raw:
             raise OutputValidationError(f"Blank evidence_message_ids: {row['message_id']}")
-        if evidence != "none":
-            unknown = set(evidence.split(";")) - set(bundle.history_by_id)
-            if unknown:
-                raise OutputValidationError(f"Unknown evidence IDs in output: {sorted(unknown)}")
+        evidence_ids = () if evidence_raw == "none" else tuple(evidence_raw.split(";"))
+        prediction = PredictionRow(
+            message_id=row["message_id"],
+            action=row["action"],
+            message_type=row["message_type"],
+            reason=row["reason"],
+            confidence=confidence,
+            evidence_message_ids=evidence_ids,
+        )
+        _validate_evidence_ids(prediction, set(bundle.history_by_id), bundle)

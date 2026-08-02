@@ -1,9 +1,17 @@
 from __future__ import annotations
 
 import re
-from datetime import time
 
-from schemas import DatasetBundle, MessageRecord, PredictionRow
+from context_builder import build_message_context
+from evidence_retriever import retrieve_evidence
+from schemas import (
+    DatasetBundle,
+    DecisionTrace,
+    MessageContext,
+    MessageRecord,
+    PredictionRow,
+    RoutingResult,
+)
 
 SCAM_PATTERNS = [
     r"\botp\b",
@@ -117,81 +125,13 @@ def _matches_any(text: str, patterns: list[str]) -> bool:
     return any(re.search(pattern, text, re.IGNORECASE) for pattern in patterns)
 
 
-def _is_true(value: str | None) -> bool:
-    return (value or "").strip() in {"1", "true", "True", "yes"}
-
-
-def _int(value: str | None) -> int:
-    try:
-        return int((value or "0").strip() or 0)
-    except ValueError:
-        return 0
-
-
-def _inside_dnd(message: MessageRecord, window: str | None) -> bool:
-    if not window or "-" not in window:
-        return False
-    try:
-        start_raw, end_raw = window.split("-", 1)
-        start = time.fromisoformat(start_raw)
-        end = time.fromisoformat(end_raw)
-    except ValueError:
-        return False
-    current = message.created_at.time()
-    if start <= end:
-        return start <= current < end
-    return current >= start or current < end
-
-
-def _context(bundle: DatasetBundle, message: MessageRecord) -> dict[str, object]:
-    user = bundle.users.get(message.user_id, {})
-    membership = bundle.group_members.get((message.user_id, message.group_id or ""), {})
-    group = bundle.groups.get(message.group_id or "", {})
-    business = bundle.businesses.get(message.business_id or "", {})
-    relationship = bundle.user_business_history.get((message.user_id, message.business_id or ""), {})
-
-    summaries = bundle.daily_summaries.get(message.user_id, [])
-    sent = sum(_int(row.get("notifications_sent")) for row in summaries)
-    dismissed = sum(_int(row.get("notifications_dismissed")) for row in summaries)
-    fatigue = dismissed / sent if sent else 0.0
-
-    known_personal_sender = False
-    if message.sender_user_id:
-        known_personal_sender = any(
-            record.message.user_id == message.user_id
-            and record.message.sender_user_id == message.sender_user_id
-            and record.message.created_at < message.created_at
-            for record in bundle.historical_records
-        )
-
-    return {
-        "user": user,
-        "membership": membership,
-        "group": group,
-        "business": business,
-        "relationship": relationship,
-        "inside_dnd": _inside_dnd(message, user.get("do_not_disturb_window")),
-        "notification_fatigue": fatigue,
-        "group_muted": _is_true(membership.get("group_muted_by_user")),
-        "group_role": membership.get("role", ""),
-        "group_type": group.get("group_type", ""),
-        "business_verified": _is_true(business.get("verified")),
-        "domain_match": bool(business) and business.get("official_domain") == business.get("domain_used_by_sender"),
-        "promotion_opt_out": bool((relationship.get("promotions_opted_out_at") or "").strip()),
-        "allows_promotions": _is_true(relationship.get("allows_promotions")),
-        "active_relationship": bool((relationship.get("why_user_knows_account") or "").strip()),
-        "business_reports": _int(business.get("user_reports_30d")),
-        "known_personal_sender": known_personal_sender,
-    }
-
-
 def _has_urgent_signal(text: str) -> bool:
     if any(phrase in text for phrase in ("nothing urgent", "not urgent", "no urgency")):
         return False
     return _matches_any(text, URGENT_PATTERNS)
 
 
-def _message_type(message: MessageRecord, context: dict[str, object]) -> tuple[str, list[str]]:
+def _message_type(message: MessageRecord, context: MessageContext) -> tuple[str, list[str]]:
     text = message.message_text.strip().lower()
 
     if not text and message.media_type:
@@ -211,7 +151,6 @@ def _message_type(message: MessageRecord, context: dict[str, object]) -> tuple[s
             factors.append("is forwarded or asks recipients to forward it")
         return "greeting", factors
 
-    # Commercial intent remains a promotion even when it has been forwarded.
     if _matches_any(text, PROMOTION_PATTERNS):
         return "promotion", ["contains a sale, offer, advertisement, or marketplace listing"]
 
@@ -236,7 +175,7 @@ def _message_type(message: MessageRecord, context: dict[str, object]) -> tuple[s
         return "payment", ["concerns a payment, fee, invoice, or transaction"]
 
     if message.conversation_type == "personal":
-        if not context["known_personal_sender"] and _matches_any(text, [r"found your number", r"volunteer sheet"]):
+        if not context.sender.known_sender and _matches_any(text, [r"found your number", r"volunteer sheet"]):
             return "unknown", ["comes from an unfamiliar personal sender with limited context"]
         return "personal", ["is an interpersonal message or direct request"]
 
@@ -249,9 +188,59 @@ def _message_type(message: MessageRecord, context: dict[str, object]) -> tuple[s
     return "unknown", ["does not clearly match a supported message category"]
 
 
-def predict_message(bundle: DatasetBundle, message: MessageRecord) -> PredictionRow:
-    context = _context(bundle, message)
-    message_type, _ = _message_type(message, context)
+def _apply_evidence(
+    *,
+    message: MessageRecord,
+    message_type: str,
+    action: str,
+    reason: str,
+    confidence: float,
+    decisive_factors: list[str],
+    policy_adjustments: list[str],
+    evidence,
+) -> tuple[str, str, float]:
+    dominant = evidence.dominant_action
+    if evidence.conflicting:
+        decisive_factors.append("CONFLICTING_HISTORY")
+        confidence = max(0.0, confidence - 0.06)
+        return action, reason, confidence
+
+    if dominant is None:
+        if not evidence.selected_message_ids:
+            decisive_factors.append("NO_RELEVANT_HISTORY")
+        return action, reason, confidence
+
+    decisive_factors.append(f"HISTORY_{dominant.upper()}_SUPPORT")
+    strongest = evidence.candidates[0] if evidence.candidates else None
+
+    if dominant == action:
+        if message_type != "unknown":
+            confidence = min(0.98, confidence + 0.04)
+        return action, reason, confidence
+
+    if (
+        message_type == "unknown"
+        and message.media_type
+        and strongest is not None
+        and strongest.source_match >= 0.8
+        and dominant in {"notify", "digest", "mute"}
+    ):
+        action = dominant
+        confidence = max(confidence, min(0.68, 0.54 + strongest.relevance_score * 0.15))
+        policy_adjustments.append("HISTORY_MEDIA_FALLBACK")
+        reason = (
+            "The media content is not yet normalized, but prior recipient behaviour "
+            f"for the same source supports {dominant} handling."
+        )
+    else:
+        confidence = max(0.0, confidence - 0.03)
+    return action, reason, confidence
+
+
+def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResult:
+    context = build_message_context(bundle, message)
+    evidence = retrieve_evidence(bundle, message)
+    message_type, classification_factors = _message_type(message, context)
     text = message.message_text.lower()
 
     risk = message_type == "scam"
@@ -271,109 +260,172 @@ def predict_message(bundle: DatasetBundle, message: MessageRecord) -> Prediction
             "timing and consent",
         )
     )
+    decisive_factors: list[str] = []
+    policy_adjustments: list[str] = []
 
     if risk:
         action = "mute"
         confidence = 0.94
+        decisive_factors = ["SCAM_CREDENTIAL_REQUEST"]
         reason = "The message uses suspicious verification pressure and requests sensitive credentials or codes."
     elif message_type == "spam":
         action = "mute"
         confidence = 0.88
+        decisive_factors = ["UNSOLICITED_BULK_CONTENT"]
         reason = "The content appears to be unsolicited bulk messaging with little recipient-specific value."
     elif message_type == "promotion":
-        if context["promotion_opt_out"]:
+        if context.business.promotion_opt_out:
             action = "mute"
             confidence = 0.91
+            decisive_factors = ["PROMOTIONAL_CONTENT", "PROMOTION_OPT_OUT"]
             reason = "This is promotional content from a source whose promotions the user has opted out of."
-        elif context["group_muted"] and message.conversation_type == "group":
+        elif context.group.group_muted and message.conversation_type == "group":
             action = "mute"
             confidence = 0.82
+            decisive_factors = ["PROMOTIONAL_CONTENT", "MUTED_GROUP"]
             reason = "This is a non-urgent promotion in a group the user has muted."
-        elif context["allows_promotions"] or message.conversation_type == "group":
+        elif context.business.allows_promotions or message.conversation_type == "group":
             action = "digest"
             confidence = 0.78
+            decisive_factors = ["PROMOTIONAL_CONTENT", "NON_URGENT_CONTENT"]
+            if context.business.allows_promotions:
+                decisive_factors.append("PROMOTIONS_ALLOWED")
             reason = "This is a legitimate but non-urgent promotion that can be reviewed later."
         else:
             action = "mute"
             confidence = 0.72
+            decisive_factors = ["PROMOTIONAL_CONTENT", "NO_ESTABLISHED_INTEREST"]
             reason = "This unsolicited promotion has no immediate value or established recipient interest."
     elif message_type in {"greeting", "forward"}:
-        if context["group_muted"] or message.forwarded_count > 0:
+        if context.group.group_muted or message.forwarded_count > 0:
             action = "mute"
             confidence = 0.80
+            decisive_factors = ["LOW_PRIORITY_SOCIAL_CONTENT"]
+            if context.group.group_muted:
+                decisive_factors.append("MUTED_GROUP")
+            if message.forwarded_count > 0:
+                decisive_factors.append("FORWARDED_CONTENT")
             reason = "This low-priority forwarded or social content does not justify interrupting the user."
         else:
             action = "digest"
             confidence = 0.72
+            decisive_factors = ["LOW_PRIORITY_SOCIAL_CONTENT", "SAFE_NON_URGENT"]
             reason = "This safe social message can be included in a later digest."
     elif message_type == "urgent" or time_critical_event:
-        if context["inside_dnd"] and not direct_request and not time_critical_event:
+        if context.recipient.inside_dnd and not direct_request and not time_critical_event:
             action = "digest"
             confidence = 0.66
+            decisive_factors = ["UNCLEAR_URGENCY", "DND_ACTIVE"]
             reason = "The message may be useful, but its urgency is unclear during the user's quiet hours."
         else:
             action = "notify"
             confidence = 0.85
+            decisive_factors = ["TIME_SENSITIVE_CONTENT"]
+            if direct_request:
+                decisive_factors.append("DIRECT_REQUEST")
+            if time_critical_event:
+                decisive_factors.append("TIME_CRITICAL_EVENT")
             reason = "The message contains a credible time-sensitive update or direct request requiring prompt attention."
     elif message_type == "business_update":
-        trusted = bool(context["business_verified"] and context["domain_match"])
+        trusted = context.business.verified and context.business.domain_match
         transactional_update = _matches_any(
             text,
             [r"\border\b", r"delivery", r"packed", r"shipped", r"booking", r"appointment", r"prescription"],
         )
-        if trusted and context["active_relationship"] and transactional_update:
+        if trusted and context.business.active_relationship and transactional_update:
             action = "notify"
             confidence = 0.82
+            decisive_factors = ["TRUSTED_BUSINESS", "ACTIVE_RELATIONSHIP", "TRANSACTIONAL_UPDATE"]
             reason = "A trusted business sent a relevant update connected to an existing transaction or service."
         elif trusted:
             action = "digest"
             confidence = 0.77
+            decisive_factors = ["TRUSTED_BUSINESS", "NON_URGENT_CONTENT"]
             reason = "This appears to be a legitimate business update that does not require immediate attention."
         else:
             action = "digest"
             confidence = 0.62
+            decisive_factors = ["BUSINESS_UPDATE", "LIMITED_SOURCE_CONTEXT"]
             reason = "The business update appears non-urgent, but the sender relationship is limited or unclear."
     elif message_type == "payment":
-        if context["business_verified"] and context["domain_match"]:
+        if context.business.verified and context.business.domain_match:
             action = "digest"
             confidence = 0.78
+            decisive_factors = ["PAYMENT_CONTENT", "TRUSTED_BUSINESS", "NON_URGENT_CONTENT"]
             reason = "This is a legitimate payment-related update that can be reviewed through the trusted service later."
         else:
             action = "digest"
             confidence = 0.60
+            decisive_factors = ["PAYMENT_CONTENT", "LIMITED_SOURCE_CONTEXT"]
             reason = "This payment-related message is not clearly urgent and should be reviewed cautiously later."
     elif message_type == "event":
         action = "digest"
         confidence = 0.74
+        decisive_factors = ["EVENT_CONTENT", "NON_URGENT_CONTENT"]
         reason = "This event or schedule information is useful but does not appear to require an immediate interruption."
     elif message_type == "personal":
         if direct_request and "nothing urgent" not in text and "no pressure" not in text:
             action = "notify"
             confidence = 0.76
+            decisive_factors = ["PERSONAL_CONTENT", "DIRECT_REQUEST"]
             reason = "This is a direct personal request that is likely to need a timely response."
         else:
             action = "digest"
             confidence = 0.73
+            decisive_factors = ["PERSONAL_CONTENT", "SAFE_NON_URGENT"]
             reason = "This personal message is safe and useful, but it does not require immediate attention."
     else:
         action = "digest"
         confidence = 0.55 if message.media_type else 0.60
+        decisive_factors = ["INSUFFICIENT_CONTENT_EVIDENCE", "SAFE_FALLBACK"]
         reason = "The message appears safe, but there is not enough evidence to justify an immediate interruption."
 
-    if context["inside_dnd"] and action == "notify" and not (risk or urgent_language or time_critical_event):
+    if context.recipient.inside_dnd and action == "notify" and not (
+        risk or urgent_language or time_critical_event
+    ):
         action = "digest"
         confidence = min(confidence, 0.68)
+        decisive_factors.append("DND_ACTIVE")
+        policy_adjustments.append("DND_DOWNGRADE")
         reason = "The message is useful but not sufficiently urgent to interrupt the user during quiet hours."
 
-    return PredictionRow(
-        message_id=message.message_id,
-        action=action,
+    action, reason, confidence = _apply_evidence(
+        message=message,
         message_type=message_type,
+        action=action,
+        reason=reason,
+        confidence=confidence,
+        decisive_factors=decisive_factors,
+        policy_adjustments=policy_adjustments,
+        evidence=evidence,
+    )
+
+    trace = DecisionTrace(
+        message_id=message.message_id,
+        context=context,
+        message_type=message_type,
+        classification_factors=tuple(classification_factors),
+        action=action,
+        decisive_factors=tuple(decisive_factors),
         reason=reason,
         confidence=max(0.0, min(1.0, confidence)),
-        evidence_message_ids=(),
+        policy_adjustments=tuple(policy_adjustments),
+        evidence_message_ids=evidence.selected_message_ids,
+        evidence_candidates=evidence.candidates,
+        evidence_support_scores=evidence.support_scores,
+        evidence_dominant_action=evidence.dominant_action,
+        evidence_conflicting=evidence.conflicting,
     )
+    return RoutingResult(prediction=trace.to_prediction_row(), trace=trace)
+
+
+def route_messages(bundle: DatasetBundle, messages: list[MessageRecord]) -> list[RoutingResult]:
+    return [route_message(bundle, message) for message in messages]
+
+
+def predict_message(bundle: DatasetBundle, message: MessageRecord) -> PredictionRow:
+    return route_message(bundle, message).prediction
 
 
 def predict_messages(bundle: DatasetBundle, messages: list[MessageRecord]) -> list[PredictionRow]:
-    return [predict_message(bundle, message) for message in messages]
+    return [result.prediction for result in route_messages(bundle, messages)]
