@@ -40,6 +40,52 @@ def _parse_image_response(text: str) -> tuple[str, float, dict[str, Any] | None]
     return normalized, max(0.0, min(1.0, quality)), payload
 
 
+def _object_value(value: Any, key: str, default: Any = None) -> Any:
+    """Read a field from either an SDK object or a plain dictionary."""
+
+    if isinstance(value, dict):
+        return value.get(key, default)
+    return getattr(value, key, default)
+
+
+def _response_text_and_detail(response: Any) -> tuple[str, str]:
+    """Extract visible text and preserve why a response contained none."""
+
+    output_text = str(_object_value(response, "output_text", "") or "").strip()
+    refusals: list[str] = []
+
+    if not output_text:
+        text_parts: list[str] = []
+        for item in _object_value(response, "output", []) or []:
+            for content in _object_value(item, "content", []) or []:
+                content_type = _object_value(content, "type", "")
+                if content_type == "output_text":
+                    text = str(_object_value(content, "text", "") or "").strip()
+                    if text:
+                        text_parts.append(text)
+                elif content_type == "refusal":
+                    refusal = str(_object_value(content, "refusal", "") or "").strip()
+                    if refusal:
+                        refusals.append(refusal)
+        output_text = "\n".join(text_parts).strip()
+
+    status = str(_object_value(response, "status", "unknown") or "unknown")
+    incomplete = _object_value(response, "incomplete_details")
+    incomplete_reason = _object_value(incomplete, "reason") if incomplete else None
+    usage = _object_value(response, "usage")
+    output_details = _object_value(usage, "output_tokens_details") if usage else None
+    reasoning_tokens = _object_value(output_details, "reasoning_tokens") if output_details else None
+
+    details = [f"status={status}"]
+    if incomplete_reason:
+        details.append(f"incomplete_reason={incomplete_reason}")
+    if reasoning_tokens is not None:
+        details.append(f"reasoning_tokens={reasoning_tokens}")
+    if refusals:
+        details.append(f"refusal={' | '.join(refusals)}")
+    return output_text, ", ".join(details)
+
+
 def _api_scope() -> str:
     """Describe the non-secret API scope selected by environment variables."""
 
@@ -139,7 +185,9 @@ class OpenAIMediaProvider:
             project=os.getenv("OPENAI_PROJECT_ID"),
             organization=os.getenv("OPENAI_ORG_ID"),
         )
-        self.image_model = image_model or os.getenv("OPENAI_IMAGE_MODEL", "gpt-5-mini")
+        # Image normalization is extraction, not a reasoning task. A non-reasoning
+        # vision model avoids spending the output budget on hidden reasoning tokens.
+        self.image_model = image_model or os.getenv("OPENAI_IMAGE_MODEL", "gpt-4.1-mini")
         self.transcription_model = transcription_model or os.getenv(
             "OPENAI_TRANSCRIPTION_MODEL",
             "gpt-4o-mini-transcribe",
@@ -170,14 +218,17 @@ class OpenAIMediaProvider:
                         ],
                     }
                 ],
-                max_output_tokens=600,
+                max_output_tokens=800,
             )
         except Exception as exc:  # noqa: BLE001 - normalized into a stable domain error.
             raise MediaNormalizationError(_openai_error_detail(exc)) from exc
 
-        text, quality, details = _parse_image_response(response.output_text)
+        response_text, response_detail = _response_text_and_detail(response)
+        text, quality, details = _parse_image_response(response_text)
         if not text:
-            raise MediaNormalizationError("Image model returned no usable text")
+            raise MediaNormalizationError(
+                f"Image model returned no usable text ({response_detail}, model={self.image_model})"
+            )
         return ProviderOutput(
             text=text,
             quality=quality,
