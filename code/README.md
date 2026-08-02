@@ -8,11 +8,10 @@ to the receiving user, and writes `output.csv`.
 A **hybrid of a deterministic safety gate and an LLM judgement call**, fed by **two fused retrieval
 branches**.
 
-```
-message ─▶ context assembly ─▶ safety gate ──[hard scam]──▶ mute (LLM cannot override)
-              (SQL + vector)         │
-                                     └──[everything else]──▶ LLM ──▶ notify / digest / mute
-```
+
+
+<img width="720" height="760" alt="image" src="https://github.com/user-attachments/assets/f61a9f71-e9bc-4f43-8b17-982073e87f50" />
+
 
 ### 1. Retrieval fusion
 
@@ -28,6 +27,9 @@ evidence can never point at another user's messages:
 Results are merged, deduped, and scored. A message found by *both* branches is ranked highest. Only
 candidates clearing a bar (a structured match, or cosine ≥ 0.5) qualify, capped at the top 3 — so
 `evidence_message_ids` stays sparse and high-precision, and collapses to `none` when nothing qualifies.
+
+<img width="720" height="420" alt="image" src="https://github.com/user-attachments/assets/57e45a82-147c-4d4b-bef6-c937f84240af" />
+
 
 ### 2. Safety gate
 
