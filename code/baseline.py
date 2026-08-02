@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 
 from context_builder import build_message_context
+from evidence_retriever import retrieve_evidence
 from schemas import (
     DatasetBundle,
     DecisionTrace,
@@ -124,7 +125,6 @@ def _matches_any(text: str, patterns: list[str]) -> bool:
     return any(re.search(pattern, text, re.IGNORECASE) for pattern in patterns)
 
 
-
 def _has_urgent_signal(text: str) -> bool:
     if any(phrase in text for phrase in ("nothing urgent", "not urgent", "no urgency")):
         return False
@@ -151,7 +151,6 @@ def _message_type(message: MessageRecord, context: MessageContext) -> tuple[str,
             factors.append("is forwarded or asks recipients to forward it")
         return "greeting", factors
 
-    # Commercial intent remains a promotion even when it has been forwarded.
     if _matches_any(text, PROMOTION_PATTERNS):
         return "promotion", ["contains a sale, offer, advertisement, or marketplace listing"]
 
@@ -189,8 +188,58 @@ def _message_type(message: MessageRecord, context: MessageContext) -> tuple[str,
     return "unknown", ["does not clearly match a supported message category"]
 
 
+def _apply_evidence(
+    *,
+    message: MessageRecord,
+    message_type: str,
+    action: str,
+    reason: str,
+    confidence: float,
+    decisive_factors: list[str],
+    policy_adjustments: list[str],
+    evidence,
+) -> tuple[str, str, float]:
+    dominant = evidence.dominant_action
+    if evidence.conflicting:
+        decisive_factors.append("CONFLICTING_HISTORY")
+        confidence = max(0.0, confidence - 0.06)
+        return action, reason, confidence
+
+    if dominant is None:
+        if not evidence.selected_message_ids:
+            decisive_factors.append("NO_RELEVANT_HISTORY")
+        return action, reason, confidence
+
+    decisive_factors.append(f"HISTORY_{dominant.upper()}_SUPPORT")
+    strongest = evidence.candidates[0] if evidence.candidates else None
+
+    if dominant == action:
+        if message_type != "unknown":
+            confidence = min(0.98, confidence + 0.04)
+        return action, reason, confidence
+
+    if (
+        message_type == "unknown"
+        and message.media_type
+        and strongest is not None
+        and strongest.source_match >= 0.8
+        and dominant in {"notify", "digest", "mute"}
+    ):
+        action = dominant
+        confidence = max(confidence, min(0.68, 0.54 + strongest.relevance_score * 0.15))
+        policy_adjustments.append("HISTORY_MEDIA_FALLBACK")
+        reason = (
+            "The media content is not yet normalized, but prior recipient behaviour "
+            f"for the same source supports {dominant} handling."
+        )
+    else:
+        confidence = max(0.0, confidence - 0.03)
+    return action, reason, confidence
+
+
 def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResult:
     context = build_message_context(bundle, message)
+    evidence = retrieve_evidence(bundle, message)
     message_type, classification_factors = _message_type(message, context)
     text = message.message_text.lower()
 
@@ -340,6 +389,17 @@ def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResul
         policy_adjustments.append("DND_DOWNGRADE")
         reason = "The message is useful but not sufficiently urgent to interrupt the user during quiet hours."
 
+    action, reason, confidence = _apply_evidence(
+        message=message,
+        message_type=message_type,
+        action=action,
+        reason=reason,
+        confidence=confidence,
+        decisive_factors=decisive_factors,
+        policy_adjustments=policy_adjustments,
+        evidence=evidence,
+    )
+
     trace = DecisionTrace(
         message_id=message.message_id,
         context=context,
@@ -350,7 +410,11 @@ def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResul
         reason=reason,
         confidence=max(0.0, min(1.0, confidence)),
         policy_adjustments=tuple(policy_adjustments),
-        evidence_message_ids=(),
+        evidence_message_ids=evidence.selected_message_ids,
+        evidence_candidates=evidence.candidates,
+        evidence_support_scores=evidence.support_scores,
+        evidence_dominant_action=evidence.dominant_action,
+        evidence_conflicting=evidence.conflicting,
     )
     return RoutingResult(prediction=trace.to_prediction_row(), trace=trace)
 
