@@ -44,6 +44,7 @@ def main() -> int:
             predictions,
             expected_message_ids=[message.message_id for message in bundle.messages],
             valid_evidence_ids=set(bundle.history_by_id),
+            bundle=bundle,
         )
         write_output(args.output, predictions)
         validate_output_file(args.output, bundle)
@@ -55,9 +56,11 @@ def main() -> int:
 
     actions = Counter(prediction.action for prediction in predictions)
     types = Counter(prediction.message_type for prediction in predictions)
+    evidence_count = sum(bool(prediction.evidence_message_ids) for prediction in predictions)
     print(f"Wrote {len(predictions)} predictions to {args.output.resolve()}")
     if args.trace_output is not None:
         print(f"Wrote {len(results)} decision traces to {args.trace_output.resolve()}")
+    print(f"Predictions with historical evidence: {evidence_count}/{len(predictions)}")
     print("Actions:", ", ".join(f"{key}={value}" for key, value in sorted(actions.items())))
     print("Top message types:", ", ".join(f"{key}={value}" for key, value in types.most_common(5)))
     return 0
