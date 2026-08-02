@@ -83,6 +83,32 @@ def main() -> int:
     print(f"Joint Brier score:     {brier:.3f}")
     print(f"Joint confidence RMSE: {rmse:.3f}")
 
+    expected_evidence = [
+        tuple() if row["evidence_message_ids"] == "none" else tuple(row["evidence_message_ids"].split(";"))
+        for row in bundle.sample_rows
+    ]
+    predicted_evidence = [prediction.evidence_message_ids for prediction in predictions]
+    evidence_targets = [index for index, ids in enumerate(expected_evidence) if ids]
+    evidence_hit_rate = (
+        sum(bool(set(expected_evidence[index]) & set(predicted_evidence[index])) for index in evidence_targets)
+        / len(evidence_targets)
+        if evidence_targets
+        else 0.0
+    )
+    evidence_exact = sum(
+        set(expected) == set(predicted)
+        for expected, predicted in zip(expected_evidence, predicted_evidence, strict=True)
+    ) / len(predictions)
+    expected_none = [index for index, ids in enumerate(expected_evidence) if not ids]
+    none_accuracy = (
+        sum(not predicted_evidence[index] for index in expected_none) / len(expected_none)
+        if expected_none
+        else 0.0
+    )
+    print(f"Evidence hit rate:      {evidence_hit_rate:.3f}")
+    print(f"Evidence exact match:   {evidence_exact:.3f}")
+    print(f"Evidence-none accuracy: {none_accuracy:.3f}")
+
     _print_confusion("Action confusion", _confusion(expected_actions, predicted_actions))
     _print_confusion("Message-type confusion", _confusion(expected_types, predicted_types))
 
