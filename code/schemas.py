@@ -88,6 +88,28 @@ class MessageContext:
 
 
 @dataclass(frozen=True)
+class EvidenceCandidate:
+    message_id: str
+    created_at: str
+    source_match: float
+    text_similarity: float
+    conversation_match: float
+    reaction_signal: str
+    reaction_strength: float
+    recency_score: float
+    relevance_score: float
+
+
+@dataclass(frozen=True)
+class EvidenceResult:
+    candidates: tuple[EvidenceCandidate, ...] = field(default_factory=tuple)
+    selected_message_ids: tuple[str, ...] = field(default_factory=tuple)
+    support_scores: dict[str, float] = field(default_factory=dict)
+    dominant_action: str | None = None
+    conflicting: bool = False
+
+
+@dataclass(frozen=True)
 class PredictionRow:
     message_id: str
     action: str
@@ -120,7 +142,11 @@ class DecisionTrace:
     confidence: float
     policy_adjustments: tuple[str, ...] = field(default_factory=tuple)
     evidence_message_ids: tuple[str, ...] = field(default_factory=tuple)
-    trace_version: str = "1.0"
+    evidence_candidates: tuple[EvidenceCandidate, ...] = field(default_factory=tuple)
+    evidence_support_scores: dict[str, float] = field(default_factory=dict)
+    evidence_dominant_action: str | None = None
+    evidence_conflicting: bool = False
+    trace_version: str = "1.1"
 
     def to_prediction_row(self) -> PredictionRow:
         return PredictionRow(
