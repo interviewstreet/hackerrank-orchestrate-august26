@@ -100,6 +100,30 @@ python code/evaluate_multimodal.py --dataset dataset --required
 
 Unit tests use fake providers and never make network calls.
 
+### API quota troubleshooting
+
+An `insufficient_quota` error means the key's selected API Platform organization or project has no usable API balance. ChatGPT, Codex, or workspace credits are separate and do not fund API requests.
+
+Check which non-secret scope variables are set:
+
+```bash
+python - <<'PY'
+import os
+print("OPENAI_API_KEY set:", bool(os.getenv("OPENAI_API_KEY")))
+print("OPENAI_PROJECT_ID:", os.getenv("OPENAI_PROJECT_ID") or "key default")
+print("OPENAI_ORG_ID:", os.getenv("OPENAI_ORG_ID") or "key default")
+PY
+```
+
+Confirm the prepaid balance in the API Platform organization that owns the key. When needed, select the billed scope explicitly:
+
+```bash
+export OPENAI_PROJECT_ID="proj_..."
+export OPENAI_ORG_ID="org_..."
+```
+
+A project-scoped key created inside the billed project normally works without those two optional variables. After adding API credits, allow a few minutes for the balance to propagate before retrying.
+
 ## Evaluate the baseline
 
 ```bash
@@ -114,7 +138,7 @@ This reports action accuracy, message-type accuracy, joint accuracy, macro F1, c
 python -m pytest code/tests
 ```
 
-The suite covers dataset loading, temporal and recipient isolation, safe media references, output validation, DND calculations, notification fatigue, typed context, TF-IDF similarity, evidence ranking and thresholds, decision factors, JSONL trace serialization, media normalization, caching, fallback behavior, and multimodal routing integration.
+The suite covers dataset loading, temporal and recipient isolation, safe media references, output validation, DND calculations, notification fatigue, typed context, TF-IDF similarity, evidence ranking and thresholds, decision factors, JSONL trace serialization, media normalization, caching, fallback behavior, multimodal routing integration, and API quota diagnostics.
 
 ## Current scope
 
