@@ -1,3 +1,15 @@
+"""Deterministic semantic classification and routing policy baseline.
+
+The module has two distinct responsibilities:
+
+* ``_message_type`` interprets the available text into a semantic category;
+* ``route_message`` applies recipient/source context, policy and bounded history
+  to choose the final notify/digest/mute action.
+
+This separation prepares the architecture for a future LLM semantic assessor
+without giving the model unrestricted authority over final routing.
+"""
+
 from __future__ import annotations
 
 import re
@@ -7,12 +19,16 @@ from evidence_retriever import retrieve_evidence
 from schemas import (
     DatasetBundle,
     DecisionTrace,
+    EvidenceResult,
     MessageContext,
     MessageRecord,
     PredictionRow,
     RoutingResult,
 )
 
+# These regexes are the current lightweight semantic layer. They provide a
+# deterministic comparison baseline and will eventually be supplemented or
+# replaced by structured model assessment after multimodal normalization.
 SCAM_PATTERNS = [
     r"\botp\b",
     r"\bpassword\b",
@@ -126,17 +142,26 @@ def _matches_any(text: str, patterns: list[str]) -> bool:
 
 
 def _has_urgent_signal(text: str) -> bool:
+    """Detect urgency while respecting explicit statements that negate it."""
+
     if any(phrase in text for phrase in ("nothing urgent", "not urgent", "no urgency")):
         return False
     return _matches_any(text, URGENT_PATTERNS)
 
 
 def _message_type(message: MessageRecord, context: MessageContext) -> tuple[str, list[str]]:
+    """Classify content only; do not decide the notification action here."""
+
     text = message.message_text.strip().lower()
 
+    # Media without normalized content remains semantically unknown. Historical
+    # source behaviour may later provide a cautious action fallback, but it
+    # cannot reveal the actual message type.
     if not text and message.media_type:
         return "unknown", [f"{message.media_type} content has not yet been normalized"]
 
+    # Safety-sensitive categories are checked before ordinary commercial or
+    # transactional categories so an OTP theft attempt is not called payment.
     scam_hits = sum(bool(re.search(pattern, text, re.IGNORECASE)) for pattern in SCAM_PATTERNS)
     credential_request = any(word in text for word in ("reply", "send", "enter", "confirm"))
     if scam_hits >= 2 or ("otp" in text and credential_request and "never ask" not in text):
@@ -151,6 +176,8 @@ def _message_type(message: MessageRecord, context: MessageContext) -> tuple[str,
             factors.append("is forwarded or asks recipients to forward it")
         return "greeting", factors
 
+    # Commercial intent takes precedence over generic forwarding: a forwarded
+    # advertisement is still most usefully classified as a promotion.
     if _matches_any(text, PROMOTION_PATTERNS):
         return "promotion", ["contains a sale, offer, advertisement, or marketplace listing"]
 
@@ -197,8 +224,16 @@ def _apply_evidence(
     confidence: float,
     decisive_factors: list[str],
     policy_adjustments: list[str],
-    evidence,
+    evidence: EvidenceResult,
 ) -> tuple[str, str, float]:
+    """Apply historical support without allowing history to become authority.
+
+    Matching history normally adjusts confidence. It changes the action only for
+    currently unknown media when strong same-source evidence exists. Clear scam,
+    spam and urgency decisions are already made before this function and are not
+    overridden by historical engagement.
+    """
+
     dominant = evidence.dominant_action
     if evidence.conflicting:
         decisive_factors.append("CONFLICTING_HISTORY")
@@ -233,13 +268,20 @@ def _apply_evidence(
             f"for the same source supports {dominant} handling."
         )
     else:
+        # Disagreement between content policy and history lowers certainty but
+        # does not automatically reverse the deterministic decision.
         confidence = max(0.0, confidence - 0.03)
     return action, reason, confidence
 
 
 def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResult:
+    """Run the complete deterministic route for one incoming message."""
+
+    # Stage 1: collect factual context and recipient-scoped historical evidence.
     context = build_message_context(bundle, message)
     evidence = retrieve_evidence(bundle, message)
+
+    # Stage 2: interpret the current content independently of routing policy.
     message_type, classification_factors = _message_type(message, context)
     text = message.message_text.lower()
 
@@ -263,6 +305,9 @@ def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResul
     decisive_factors: list[str] = []
     policy_adjustments: list[str] = []
 
+    # Stage 3: deterministic policy. Safety and credible urgency are evaluated
+    # before preferences and ordinary relevance so engagement cannot legitimize
+    # a scam or suppress a genuine emergency.
     if risk:
         action = "mute"
         confidence = 0.94
@@ -380,6 +425,8 @@ def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResul
         decisive_factors = ["INSUFFICIENT_CONTENT_EVIDENCE", "SAFE_FALLBACK"]
         reason = "The message appears safe, but there is not enough evidence to justify an immediate interruption."
 
+    # Stage 4: explicit policy adjustment. Quiet hours can downgrade ordinary
+    # notifications, but not credible urgency or time-critical events.
     if context.recipient.inside_dnd and action == "notify" and not (
         risk or urgent_language or time_critical_event
     ):
@@ -389,6 +436,7 @@ def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResul
         policy_adjustments.append("DND_DOWNGRADE")
         reason = "The message is useful but not sufficiently urgent to interrupt the user during quiet hours."
 
+    # Stage 5: apply bounded historical preference support after primary policy.
     action, reason, confidence = _apply_evidence(
         message=message,
         message_type=message_type,
@@ -400,6 +448,8 @@ def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResul
         evidence=evidence,
     )
 
+    # Stage 6: create one auditable source of truth, then derive the submission
+    # row from it so the explanation and output cannot silently diverge.
     trace = DecisionTrace(
         message_id=message.message_id,
         context=context,
@@ -420,12 +470,18 @@ def route_message(bundle: DatasetBundle, message: MessageRecord) -> RoutingResul
 
 
 def route_messages(bundle: DatasetBundle, messages: list[MessageRecord]) -> list[RoutingResult]:
+    """Route a batch while preserving the input row order."""
+
     return [route_message(bundle, message) for message in messages]
 
 
 def predict_message(bundle: DatasetBundle, message: MessageRecord) -> PredictionRow:
+    """Compatibility wrapper for callers that only need the final prediction."""
+
     return route_message(bundle, message).prediction
 
 
 def predict_messages(bundle: DatasetBundle, messages: list[MessageRecord]) -> list[PredictionRow]:
+    """Compatibility wrapper used by the sample evaluator."""
+
     return [result.prediction for result in route_messages(bundle, messages)]
