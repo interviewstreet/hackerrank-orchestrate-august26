@@ -1,3 +1,4 @@
-# Runtime uses the Python standard library only.
-# pytest is required for the included test suite.
+# OpenAI is used only by the opt-in multimodal entry point.
+# The deterministic text/evidence baseline remains runnable without an API key.
+openai>=2.0,<3.0
 pytest>=8.0,<9.0
