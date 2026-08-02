@@ -1,3 +1,11 @@
+"""Load, validate and index every participant-facing dataset table.
+
+The loader is intentionally strict. A malformed dataset should fail before any
+prediction is produced rather than silently dropping rows or inventing values.
+It also creates the lookup indexes consumed by later stages so they do not need
+to perform repeated CSV scans.
+"""
+
 from __future__ import annotations
 
 import csv
@@ -52,6 +60,8 @@ def _timestamp(value: str, *, field: str = "created_at") -> datetime:
 
 
 def message_from_row(row: dict[str, str]) -> MessageRecord:
+    """Convert either an incoming or historical CSV row into one shared schema."""
+
     return MessageRecord(
         message_id=row["message_id"].strip(),
         user_id=row["user_id"].strip(),
@@ -68,6 +78,8 @@ def message_from_row(row: dict[str, str]) -> MessageRecord:
 
 
 def _index_unique(rows: list[dict[str, str]], key: str, filename: str) -> dict[str, dict[str, str]]:
+    """Build a lookup table and reject ambiguous duplicate primary keys."""
+
     result: dict[str, dict[str, str]] = {}
     for row in rows:
         value = row[key].strip()
@@ -80,6 +92,8 @@ def _index_unique(rows: list[dict[str, str]], key: str, filename: str) -> dict[s
 
 
 def _safe_media_path(dataset_dir: Path, relative_path: str) -> Path:
+    """Resolve media without allowing CSV paths to escape ``dataset/media``."""
+
     media_root = (dataset_dir / "media").resolve()
     candidate = (dataset_dir / relative_path).resolve()
     if media_root not in candidate.parents:
@@ -90,10 +104,13 @@ def _safe_media_path(dataset_dir: Path, relative_path: str) -> Path:
 
 
 def load_dataset(dataset_dir: str | Path) -> DatasetBundle:
+    """Load all tables, validate cross-table relationships and build indexes."""
+
     dataset_dir = Path(dataset_dir).expanduser().resolve()
     if not dataset_dir.is_dir():
         raise DatasetError(f"Dataset directory does not exist: {dataset_dir}")
 
+    # Validate every table before constructing any decision inputs.
     tables: dict[str, list[dict[str, str]]] = {}
     for filename in REQUIRED_CSV_COLUMNS:
         columns, rows = _read_csv(dataset_dir / filename)
@@ -123,6 +140,8 @@ def load_dataset(dataset_dir: str | Path) -> DatasetBundle:
             raise DatasetError(f"Duplicate user-business relationship: {key}")
         user_business_history[key] = row
 
+    # Historical messages and reaction events form one logical record. The
+    # recipient-consistency check prevents attaching another user's behaviour.
     event_by_message = _index_unique(tables["message_events.csv"], "message_id", "message_events.csv")
     historical_records: list[HistoricalRecord] = []
     history_by_id: dict[str, HistoricalRecord] = {}
