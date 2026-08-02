@@ -81,6 +81,8 @@ python code/multimodal_main.py \
 
 `--media-mode auto` uses the provider when `OPENAI_API_KEY` is available and otherwise keeps safe text/caption fallbacks. `--media-mode required` fails rather than silently routing an untranscribed voice note or undescribed image. Normalized media is cached in `.cache/media_normalization.json`; use `--refresh-media-cache` to regenerate it.
 
+The challenge dataset names every voice file with an `.mp3` suffix even when the underlying container is WAV or M4A. Before transcription, the provider detects the real container from the file bytes and creates a temporary correctly suffixed copy. The audio is not transcoded, the dataset is not modified, and no extra media library is required.
+
 The provider boundary is deliberately narrow:
 
 ```text
@@ -138,7 +140,7 @@ This reports action accuracy, message-type accuracy, joint accuracy, macro F1, c
 python -m pytest code/tests
 ```
 
-The suite covers dataset loading, temporal and recipient isolation, safe media references, output validation, DND calculations, notification fatigue, typed context, TF-IDF similarity, evidence ranking and thresholds, decision factors, JSONL trace serialization, media normalization, caching, fallback behavior, multimodal routing integration, and API quota diagnostics.
+The suite covers dataset loading, temporal and recipient isolation, safe media references, output validation, DND calculations, notification fatigue, typed context, TF-IDF similarity, evidence ranking and thresholds, decision factors, JSONL trace serialization, media normalization, caching, fallback behavior, multimodal routing integration, API quota diagnostics, and mislabeled audio-container handling.
 
 ## Current scope
 
