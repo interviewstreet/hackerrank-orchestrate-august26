@@ -1,6 +1,41 @@
 # HackerRank Orchestrate
 
-Starter repository for the **HackerRank Orchestrate** 24-hour hackathon.
+Message Notification Router for WhatsApp.
+
+---
+
+## Quick Start
+
+```bash
+# Install
+pip install -r requirements.txt
+
+# Run
+python3 code/main.py
+
+# Evaluate
+python3 code/evaluation/evaluate.py
+```
+
+**Output:** `dataset/output.csv`
+
+---
+
+## Create Submission ZIP
+
+```bash
+zip -r code.zip . \
+  -x ".git/*" \
+  -x "dataset/*" \
+  -x "__pycache__/*" \
+  -x ".pytest_cache/*" \
+  -x "*.zip" \
+  -x ".env" \
+  -x "AGENTS.md" \
+  -x "CLAUDE.md"
+```
+
+---
 
 ## Message Notification Router
 
