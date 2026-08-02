@@ -2,6 +2,22 @@
 
 This directory contains the runnable foundation, structured-context, and historical-evidence slices for the HackerRank Orchestrate challenge. The system validates the participant-facing dataset, constructs typed recipient and source context, retrieves relevant recipient-scoped history, generates deterministic baseline predictions, records inspectable decision traces, validates the exact submission contract, and evaluates against `sample_messages.csv`.
 
+## Suggested reading order
+
+To understand the implementation without reading every file at once:
+
+1. `main.py` — the end-to-end batch pipeline;
+2. `schemas.py` — the data structures passed between stages;
+3. `data_loader.py` — dataset validation and indexing;
+4. `context_builder.py` — turning raw tables into actionable context;
+5. `text_similarity.py` and `evidence_retriever.py` — finding relevant history;
+6. `baseline.py` — semantic classification and final routing policy;
+7. `output_validator.py` — final correctness and evidence safeguards;
+8. `decision_trace.py` — development audit output;
+9. `evaluate.py` — solved-sample system evaluation.
+
+The comments focus on module responsibility and design boundaries rather than restating individual Python statements.
+
 ## Requirements
 
 - Python 3.11 or newer
