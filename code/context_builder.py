@@ -1,3 +1,10 @@
+"""Build typed, deterministic context for a single incoming message.
+
+This module answers factual questions such as "is DND active?", "is this group
+muted?" and "has this sender appeared before?". It deliberately does not choose
+a notification action; routing policy lives in ``baseline.py``.
+"""
+
 from __future__ import annotations
 
 from datetime import date, datetime, time
@@ -14,10 +21,14 @@ from schemas import (
 
 
 def parse_bool(value: str | None) -> bool:
+    """Parse the dataset's common truthy encodings; missing values are false."""
+
     return (value or "").strip().lower() in {"1", "true", "yes"}
 
 
 def parse_int(value: str | None) -> int:
+    """Parse optional aggregate fields without allowing malformed rows to crash."""
+
     try:
         return int((value or "0").strip() or 0)
     except ValueError:
@@ -25,12 +36,16 @@ def parse_int(value: str | None) -> int:
 
 
 def calculate_notification_fatigue(notifications_sent: int, notifications_dismissed: int) -> float:
+    """Return a simple bounded proxy for the user's notification fatigue."""
+
     if notifications_sent <= 0:
         return 0.0
     return max(0.0, min(1.0, notifications_dismissed / notifications_sent))
 
 
 def is_inside_dnd(created_at: datetime, window: str | None) -> bool:
+    """Check a DND window, including windows that cross midnight."""
+
     if not window or "-" not in window:
         return False
     try:
@@ -47,6 +62,8 @@ def is_inside_dnd(created_at: datetime, window: str | None) -> bool:
 
 
 def _summary_precedes_message(summary_date: str | None, message_date: date) -> bool:
+    """Prevent daily summaries from leaking future behaviour into a decision."""
+
     try:
         return date.fromisoformat((summary_date or "").strip()) < message_date
     except ValueError:
@@ -54,12 +71,16 @@ def _summary_precedes_message(summary_date: str | None, message_date: date) -> b
 
 
 def build_message_context(bundle: DatasetBundle, message: MessageRecord) -> MessageContext:
+    """Join raw tables into the typed facts used by classification and policy."""
+
     user = bundle.users.get(message.user_id, {})
     membership = bundle.group_members.get((message.user_id, message.group_id or ""), {})
     group = bundle.groups.get(message.group_id or "", {})
     business = bundle.businesses.get(message.business_id or "", {})
     relationship = bundle.user_business_history.get((message.user_id, message.business_id or ""), {})
 
+    # Only summaries that existed before the message are eligible. This is a
+    # temporal correctness boundary, not merely a ranking preference.
     summaries = [
         row
         for row in bundle.daily_summaries.get(message.user_id, [])
@@ -68,6 +89,8 @@ def build_message_context(bundle: DatasetBundle, message: MessageRecord) -> Mess
     notifications_sent = sum(parse_int(row.get("notifications_sent")) for row in summaries)
     notifications_dismissed = sum(parse_int(row.get("notifications_dismissed")) for row in summaries)
 
+    # Familiarity is also time-scoped: a future conversation must never make a
+    # sender appear known at the time of an earlier incoming message.
     previous_sender_messages = 0
     if message.sender_user_id:
         previous_sender_messages = sum(
@@ -109,6 +132,8 @@ def build_message_context(bundle: DatasetBundle, message: MessageRecord) -> Mess
         verified=parse_bool(business.get("verified")),
         domain_match=bool(business)
         and business.get("official_domain") == business.get("domain_used_by_sender"),
+        # This is a provisional definition: a described relationship proves
+        # familiarity, but not necessarily a currently active transaction.
         active_relationship=bool((relationship.get("why_user_knows_account") or "").strip()),
         relationship_type=(relationship.get("why_user_knows_account") or "").strip() or None,
         allows_promotions=parse_bool(relationship.get("allows_promotions")),
