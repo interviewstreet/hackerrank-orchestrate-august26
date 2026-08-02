@@ -1,3 +1,11 @@
+"""Validate both in-memory predictions and the serialized submission CSV.
+
+This module is the final correctness boundary. In particular, evidence IDs are
+rechecked for recipient isolation and temporal validity even though retrieval
+already applies those rules. Defence in depth prevents a later model or policy
+change from emitting unsafe or invalid references.
+"""
+
 from __future__ import annotations
 
 import csv
@@ -19,6 +27,8 @@ def _validate_evidence_ids(
     valid_evidence_ids: set[str],
     bundle: DatasetBundle | None,
 ) -> None:
+    """Enforce evidence count, identity, recipient and timestamp constraints."""
+
     evidence_ids = prediction.evidence_message_ids
     if len(evidence_ids) > MAX_EVIDENCE_IDS:
         raise OutputValidationError(
@@ -59,6 +69,8 @@ def validate_predictions(
     valid_evidence_ids: set[str],
     bundle: DatasetBundle | None = None,
 ) -> list[PredictionRow]:
+    """Validate logical prediction objects before they are serialized."""
+
     predictions = list(predictions)
     expected_ids = list(expected_message_ids)
     actual_ids = [prediction.message_id for prediction in predictions]
@@ -87,6 +99,8 @@ def validate_predictions(
 
 
 def write_output(path: str | Path, predictions: Iterable[PredictionRow]) -> None:
+    """Serialize predictions using the exact required column order."""
+
     path = Path(path).expanduser().resolve()
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
@@ -97,6 +111,8 @@ def write_output(path: str | Path, predictions: Iterable[PredictionRow]) -> None
 
 
 def validate_output_file(path: str | Path, bundle: DatasetBundle) -> None:
+    """Reopen the produced CSV and validate what will actually be submitted."""
+
     path = Path(path)
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
