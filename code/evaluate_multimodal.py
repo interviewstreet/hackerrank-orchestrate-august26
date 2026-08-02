@@ -38,8 +38,6 @@ def main() -> int:
             required=args.required,
         )
     except (DatasetError, MediaNormalizationError) as exc:
-        # Expected configuration/provider failures should be concise and actionable rather
-        # than dumping an internal Python traceback on the person running the evaluation.
         print(f"ERROR: {exc}")
         return 1
 
