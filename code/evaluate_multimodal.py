@@ -8,7 +8,7 @@ from pathlib import Path
 
 from baseline import predict_messages
 from config import default_dataset_path
-from data_loader import load_dataset, message_from_row
+from data_loader import DatasetError, load_dataset, message_from_row
 from evaluate import _accuracy, _macro_f1
 from media_cache import JsonMediaCache
 from media_normalizer import MediaNormalizationError, normalize_messages
@@ -23,19 +23,26 @@ def main() -> int:
     parser.add_argument("--required", action="store_true")
     args = parser.parse_args()
 
-    bundle = load_dataset(args.dataset)
-    sample_messages = [message_from_row(row) for row in bundle.sample_rows]
-    provider = OpenAIMediaProvider() if os.getenv("OPENAI_API_KEY") else None
-    if args.required and provider is None:
-        raise MediaNormalizationError("OPENAI_API_KEY is required for --required")
-    normalized = normalize_messages(
-        bundle,
-        sample_messages,
-        provider=provider,
-        cache=JsonMediaCache(args.media_cache),
-        refresh_cache=args.refresh_media_cache,
-        required=args.required,
-    )
+    try:
+        bundle = load_dataset(args.dataset)
+        sample_messages = [message_from_row(row) for row in bundle.sample_rows]
+        provider = OpenAIMediaProvider() if os.getenv("OPENAI_API_KEY") else None
+        if args.required and provider is None:
+            raise MediaNormalizationError("OPENAI_API_KEY is required for --required")
+        normalized = normalize_messages(
+            bundle,
+            sample_messages,
+            provider=provider,
+            cache=JsonMediaCache(args.media_cache),
+            refresh_cache=args.refresh_media_cache,
+            required=args.required,
+        )
+    except (DatasetError, MediaNormalizationError) as exc:
+        # Expected configuration/provider failures should be concise and actionable rather
+        # than dumping an internal Python traceback on the person running the evaluation.
+        print(f"ERROR: {exc}")
+        return 1
+
     predictions = predict_messages(bundle, [result.message for result in normalized])
     expected_actions = [row["action"] for row in bundle.sample_rows]
     expected_types = [row["message_type"] for row in bundle.sample_rows]
