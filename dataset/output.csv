@@ -1,111 +1,111 @@
-message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,,,,,
-msg_091,,,,,
-msg_090,,,,,
-msg_048,,,,,
-msg_040,,,,,
-msg_075,,,,,
-msg_005,,,,,
-msg_104,,,,,
-msg_069,,,,,
-msg_107,,,,,
-msg_070,,,,,
-msg_003,,,,,
-msg_099,,,,,
-msg_008,,,,,
-msg_092,,,,,
-msg_060,,,,,
-msg_004,,,,,
-msg_030,,,,,
-msg_045,,,,,
-msg_052,,,,,
-msg_009,,,,,
-msg_071,,,,,
-msg_016,,,,,
-msg_065,,,,,
-msg_038,,,,,
-msg_086,,,,,
-msg_014,,,,,
-msg_094,,,,,
-msg_029,,,,,
-msg_105,,,,,
-msg_002,,,,,
-msg_010,,,,,
-msg_078,,,,,
-msg_013,,,,,
-msg_018,,,,,
-msg_044,,,,,
-msg_032,,,,,
-msg_106,,,,,
-msg_006,,,,,
-msg_109,,,,,
-msg_108,,,,,
-msg_019,,,,,
-msg_088,,,,,
-msg_056,,,,,
-msg_027,,,,,
-msg_050,,,,,
-msg_083,,,,,
-msg_063,,,,,
-msg_033,,,,,
-msg_061,,,,,
-msg_020,,,,,
-msg_017,,,,,
-msg_058,,,,,
-msg_026,,,,,
-msg_047,,,,,
-msg_046,,,,,
-msg_042,,,,,
-msg_079,,,,,
-msg_098,,,,,
-msg_037,,,,,
-msg_007,,,,,
-msg_085,,,,,
-msg_001,,,,,
-msg_021,,,,,
-msg_028,,,,,
-msg_012,,,,,
-msg_064,,,,,
-msg_103,,,,,
-msg_031,,,,,
-msg_057,,,,,
-msg_087,,,,,
-msg_067,,,,,
-msg_039,,,,,
-msg_082,,,,,
-msg_066,,,,,
-msg_049,,,,,
-msg_015,,,,,
-msg_051,,,,,
-msg_097,,,,,
-msg_089,,,,,
-msg_053,,,,,
-msg_059,,,,,
-msg_024,,,,,
-msg_072,,,,,
-msg_036,,,,,
-msg_076,,,,,
-msg_055,,,,,
-msg_102,,,,,
-msg_080,,,,,
-msg_093,,,,,
-msg_034,,,,,
-msg_035,,,,,
-msg_101,,,,,
-msg_041,,,,,
-msg_011,,,,,
-msg_110,,,,,
-msg_095,,,,,
-msg_074,,,,,
-msg_073,,,,,
-msg_054,,,,,
-msg_068,,,,,
-msg_100,,,,,
-msg_062,,,,,
-msg_096,,,,,
-msg_043,,,,,
-msg_077,,,,,
-msg_081,,,,,
-msg_025,,,,,
-msg_084,,,,,
-msg_022,,,,,
+message_id	action	message_type	reason	confidence	evidence_message_ids
+msg_023	notify	urgent	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_091	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_090	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_048	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_040	notify	urgent	The user or group member was directly tagged in a time-sensitive update.	0.94	message_0135
+msg_075	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_005	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_104	digest	greeting	A routine greeting, holiday wish, or casual message to be read later.	0.88	none
+msg_069	notify	personal	An immediate direct message from a family member or official family channel.	0.93	message_0080;message_0177
+msg_107	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_070	notify	urgent	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_003	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_099	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_008	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_092	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_060	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_004	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_030	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_045	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_052	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_009	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_071	notify	personal	An immediate direct message from a family member or official family channel.	0.93	none
+msg_016	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_065	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_038	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_086	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_014	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_094	digest	business_update	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_029	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_105	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_002	notify	urgent	The user or group member was directly tagged in a time-sensitive update.	0.94	none
+msg_010	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_078	notify	urgent	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_013	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_018	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_044	notify	urgent	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_032	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_106	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_006	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_109	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_108	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_019	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_088	digest	personal	Standard voice message saved for later viewing.	0.88	none
+msg_056	notify	urgent	The user or group member was directly tagged in a time-sensitive update.	0.94	none
+msg_027	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_050	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_083	digest	personal	Standard voice message saved for later viewing.	0.88	none
+msg_063	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_033	notify	personal	An immediate direct message from a family member or official family channel.	0.93	message_0373;message_0121
+msg_061	notify	personal	An immediate direct message from a family member or official family channel.	0.93	message_0080;message_0177
+msg_020	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_017	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_058	notify	personal	An immediate direct message from a family member or official family channel.	0.93	none
+msg_026	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_047	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_046	notify	personal	An immediate direct message from a family member or official family channel.	0.93	none
+msg_042	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_079	notify	urgent	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_098	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_037	digest	greeting	A routine greeting, holiday wish, or casual message to be read later.	0.88	none
+msg_007	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_085	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_001	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_021	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_028	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_012	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_064	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_103	digest	greeting	A routine greeting, holiday wish, or casual message to be read later.	0.88	none
+msg_031	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_057	notify	urgent	The user or group member was directly tagged in a time-sensitive update.	0.94	none
+msg_087	digest	personal	Standard voice message saved for later viewing.	0.88	none
+msg_067	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_039	notify	urgent	The user or group member was directly tagged in a time-sensitive update.	0.94	none
+msg_082	digest	personal	Standard voice message saved for later viewing.	0.88	none
+msg_066	digest	business_update	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_049	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_015	notify	urgent	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_051	digest	business_update	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_097	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_089	digest	greeting	A routine greeting, holiday wish, or casual message to be read later.	0.88	none
+msg_053	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_059	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_024	digest	business_update	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_072	notify	urgent	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_036	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_076	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_055	notify	personal	An immediate direct message from a family member or official family channel.	0.93	none
+msg_102	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_080	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_093	notify	urgent	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_034	notify	personal	An immediate direct message from a family member or official family channel.	0.93	message_0123;message_0013
+msg_035	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_101	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_041	mute	scam	An unauthorized security request, spoofed domain, or prompt injection attempt was detected.	0.96	none
+msg_011	notify	personal	An immediate direct message from a family member or official family channel.	0.93	message_0123;message_0013
+msg_110	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_095	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_074	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_073	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_054	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_068	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_100	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_062	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_096	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_043	digest	personal	A standard non-urgent communication with no immediate high-priority flag.	0.85	none
+msg_077	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_081	digest	personal	Standard voice message saved for later viewing.	0.88	none
+msg_025	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
+msg_084	notify	urgent	Immediate voice message popup from parent, family member, employer, school, or government authority.	0.95	none
+msg_022	notify	event	A critical notification from a verified institution, school, hospital, or workplace.	0.91	none
