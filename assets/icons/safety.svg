@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="safetyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 6L8 14v10c0 9.55 6.82 18.48 16 20.5 9.18-2.02 16-10.95 16-20.5V14L24 6z"
+        fill="url(#safetyGrad)" opacity="0.2"/>
+  <path d="M24 10L12 16v8c0 7.64 5.46 14.78 12 16.4 6.54-1.62 12-8.76 12-16.4v-8L24 10z"
+        fill="none" stroke="url(#safetyGrad)" stroke-width="2"/>
+  <path d="M18 24l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

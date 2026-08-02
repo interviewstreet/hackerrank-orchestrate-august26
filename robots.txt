@@ -1,0 +1,14 @@
+# Robots.txt for Message Notification Router
+# https://sanjay7127.github.io/hackerrank-orchestrate-august26/
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://sanjay7127.github.io/hackerrank-orchestrate-august26/sitemap.xml
+
+# Disallow internal project files
+Disallow: /code/
+Disallow: /dataset/
+Disallow: /.git/
+Disallow: /__pycache__/
