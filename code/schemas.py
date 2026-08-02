@@ -1,3 +1,10 @@
+"""Typed contracts shared by the routing pipeline.
+
+These dataclasses are the boundaries between modules. Raw CSV rows are converted
+into these structures once, and later stages communicate through explicit
+fields instead of loosely shaped dictionaries.
+"""
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
@@ -6,8 +13,15 @@ from pathlib import Path
 from typing import Any
 
 
+# ---------------------------------------------------------------------------
+# Input records
+# ---------------------------------------------------------------------------
+
+
 @dataclass(frozen=True)
 class MessageRecord:
+    """Normalized representation of an incoming or historical message row."""
+
     message_id: str
     user_id: str
     conversation_type: str
@@ -23,8 +37,15 @@ class MessageRecord:
 
 @dataclass(frozen=True)
 class HistoricalRecord:
+    """A historical message paired with the recipient reaction recorded for it."""
+
     message: MessageRecord
     event: dict[str, Any]
+
+
+# ---------------------------------------------------------------------------
+# Structured context: factual information surrounding the current message
+# ---------------------------------------------------------------------------
 
 
 @dataclass(frozen=True)
@@ -78,6 +99,8 @@ class SenderContext:
 
 @dataclass(frozen=True)
 class MessageContext:
+    """All deterministic context available to routing for one message."""
+
     recipient: RecipientContext
     group: GroupContext
     business: BusinessContext
@@ -87,8 +110,15 @@ class MessageContext:
         return asdict(self)
 
 
+# ---------------------------------------------------------------------------
+# Historical evidence retrieval
+# ---------------------------------------------------------------------------
+
+
 @dataclass(frozen=True)
 class EvidenceCandidate:
+    """One eligible historical message plus its transparent ranking features."""
+
     message_id: str
     created_at: str
     source_match: float
@@ -102,6 +132,8 @@ class EvidenceCandidate:
 
 @dataclass(frozen=True)
 class EvidenceResult:
+    """Ranked evidence and the bounded action support derived from it."""
+
     candidates: tuple[EvidenceCandidate, ...] = field(default_factory=tuple)
     selected_message_ids: tuple[str, ...] = field(default_factory=tuple)
     support_scores: dict[str, float] = field(default_factory=dict)
@@ -109,8 +141,15 @@ class EvidenceResult:
     conflicting: bool = False
 
 
+# ---------------------------------------------------------------------------
+# Output and audit records
+# ---------------------------------------------------------------------------
+
+
 @dataclass(frozen=True)
 class PredictionRow:
+    """The exact logical row required by the challenge output contract."""
+
     message_id: str
     action: str
     message_type: str
@@ -132,6 +171,12 @@ class PredictionRow:
 
 @dataclass(frozen=True)
 class DecisionTrace:
+    """Auditable explanation of how a prediction was produced.
+
+    The trace is deliberately richer than PredictionRow. It is a development
+    artefact, not part of the final submission CSV.
+    """
+
     message_id: str
     context: MessageContext
     message_type: str
@@ -149,6 +194,8 @@ class DecisionTrace:
     trace_version: str = "1.1"
 
     def to_prediction_row(self) -> PredictionRow:
+        """Derive the final CSV row from the same source of truth as the trace."""
+
         return PredictionRow(
             message_id=self.message_id,
             action=self.action,
@@ -164,12 +211,16 @@ class DecisionTrace:
 
 @dataclass(frozen=True)
 class RoutingResult:
+    """Return both submission output and inspectable reasoning from routing."""
+
     prediction: PredictionRow
     trace: DecisionTrace
 
 
 @dataclass
 class DatasetBundle:
+    """Validated and indexed participant data loaded once for the batch run."""
+
     dataset_dir: Path
     messages: list[MessageRecord]
     sample_rows: list[dict[str, str]]
