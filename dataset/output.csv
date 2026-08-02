@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,,,,,
-msg_091,,,,,
-msg_090,,,,,
-msg_048,,,,,
-msg_040,,,,,
-msg_075,,,,,
-msg_005,,,,,
-msg_104,,,,,
-msg_069,,,,,
-msg_107,,,,,
-msg_070,,,,,
-msg_003,,,,,
-msg_099,,,,,
-msg_008,,,,,
-msg_092,,,,,
-msg_060,,,,,
-msg_004,,,,,
-msg_030,,,,,
-msg_045,,,,,
-msg_052,,,,,
-msg_009,,,,,
-msg_071,,,,,
-msg_016,,,,,
-msg_065,,,,,
-msg_038,,,,,
-msg_086,,,,,
-msg_014,,,,,
-msg_094,,,,,
-msg_029,,,,,
-msg_105,,,,,
-msg_002,,,,,
-msg_010,,,,,
-msg_078,,,,,
-msg_013,,,,,
-msg_018,,,,,
-msg_044,,,,,
-msg_032,,,,,
-msg_106,,,,,
-msg_006,,,,,
-msg_109,,,,,
-msg_108,,,,,
-msg_019,,,,,
-msg_088,,,,,
-msg_056,,,,,
-msg_027,,,,,
-msg_050,,,,,
-msg_083,,,,,
-msg_063,,,,,
-msg_033,,,,,
-msg_061,,,,,
-msg_020,,,,,
-msg_017,,,,,
-msg_058,,,,,
-msg_026,,,,,
-msg_047,,,,,
-msg_046,,,,,
-msg_042,,,,,
-msg_079,,,,,
-msg_098,,,,,
-msg_037,,,,,
-msg_007,,,,,
-msg_085,,,,,
-msg_001,,,,,
-msg_021,,,,,
-msg_028,,,,,
-msg_012,,,,,
-msg_064,,,,,
-msg_103,,,,,
-msg_031,,,,,
-msg_057,,,,,
-msg_087,,,,,
-msg_067,,,,,
-msg_039,,,,,
-msg_082,,,,,
-msg_066,,,,,
-msg_049,,,,,
-msg_015,,,,,
-msg_051,,,,,
-msg_097,,,,,
-msg_089,,,,,
-msg_053,,,,,
-msg_059,,,,,
-msg_024,,,,,
-msg_072,,,,,
-msg_036,,,,,
-msg_076,,,,,
-msg_055,,,,,
-msg_102,,,,,
-msg_080,,,,,
-msg_093,,,,,
-msg_034,,,,,
-msg_035,,,,,
-msg_101,,,,,
-msg_041,,,,,
-msg_011,,,,,
-msg_110,,,,,
-msg_095,,,,,
-msg_074,,,,,
-msg_073,,,,,
-msg_054,,,,,
-msg_068,,,,,
-msg_100,,,,,
-msg_062,,,,,
-msg_096,,,,,
-msg_043,,,,,
-msg_077,,,,,
-msg_081,,,,,
-msg_025,,,,,
-msg_084,,,,,
-msg_022,,,,,
+msg_023,notify,payment,Trusted business sent a payment-related update based on previous interactions.,0.99,message_0092;message_0091;message_0011;message_0244;message_0026
+msg_091,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0035;message_0381;message_0047;message_0380;message_0322
+msg_090,digest,personal,Similar personal conversations have previously been relevant to the user.,0.75,message_0340;message_0339;message_0338;message_0214;message_0173
+msg_048,notify,payment,Payment-related information may require user attention.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_040,mute,forward,Highly forwarded content with lower priority.,0.65,message_0017;message_0136;message_0135;message_0052;message_0034
+msg_075,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0234;message_0206;message_0205;message_0377;message_0295
+msg_005,notify,event,Group event information relevant to the user.,0.84,message_0095;message_0333;message_0390;message_0332;message_0114
+msg_104,digest,personal,Similar personal conversations have previously been relevant to the user.,0.68,message_0115;message_0232;message_0050;message_0383;message_0224
+msg_069,mute,greeting,Greeting message with low urgency.,0.65,message_0194;message_0193;message_0247;message_0246;message_0245
+msg_107,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0214;message_0173;message_0213;message_0053;message_0056
+msg_070,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0214;message_0173;message_0213;message_0053;message_0056
+msg_003,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0371;message_0370;message_0230;message_0229;message_0031
+msg_099,notify,personal,Similar personal conversations have previously been relevant to the user.,0.84,message_0036;message_0250;message_0055;message_0249;message_0228
+msg_008,notify,business_update,Trusted business communication supported by previous user interaction.,0.94,message_0072;message_0071;message_0296;message_0298;message_0297
+msg_092,digest,payment,Payment-related information may require user attention.,0.65,message_0384;message_0346;message_0345;message_0385;message_0344
+msg_060,notify,payment,Payment-related information may require user attention.,0.84,message_0374;message_0176;message_0208;message_0207;message_0285
+msg_004,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0194;message_0193;message_0247;message_0246;message_0245
+msg_030,mute,forward,Highly forwarded content with lower priority.,0.5,message_0115;message_0232;message_0050;message_0383;message_0224
+msg_045,notify,promotion,"Business message without a strong interaction history, so it is treated as promotional.",0.84,message_0371;message_0370;message_0230;message_0229;message_0031
+msg_052,notify,payment,Payment-related information may require user attention.,0.89,message_0374;message_0176;message_0208;message_0207;message_0285
+msg_009,mute,event,Group event detected from a muted group; it can be reviewed without immediate interruption.,0.65,message_0074;message_0073;message_0032;message_0108;message_0186
+msg_071,notify,event,Group event information relevant to the user.,0.84,message_0272;message_0109;message_0033;message_0110;message_0007
+msg_016,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0411;message_0251;message_0253;message_0407;message_0087
+msg_065,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0074;message_0073;message_0032;message_0108;message_0186
+msg_038,notify,forward,Highly forwarded content with lower priority.,0.84,message_0131;message_0408;message_0132;message_0009;message_0343
+msg_086,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0036;message_0250;message_0055;message_0249;message_0228
+msg_014,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0017;message_0136;message_0135;message_0052;message_0034
+msg_094,digest,promotion,"Business message without a strong interaction history, so it is treated as promotional.",0.73,message_0391;message_0389;message_0212;message_0388;message_0211
+msg_029,notify,forward,Highly forwarded content with lower priority.,0.84,message_0095;message_0333;message_0390;message_0332;message_0114
+msg_105,notify,forward,Highly forwarded content with lower priority.,0.84,message_0156;message_0155;message_0233;message_0409;message_0280
+msg_002,notify,payment,Payment-related information may require user attention.,0.84,message_0371;message_0370;message_0230;message_0229;message_0031
+msg_010,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0092;message_0091;message_0011;message_0244;message_0026
+msg_078,mute,payment,Payment-related information may require user attention.,0.65,message_0391;message_0389;message_0212;message_0388;message_0211
+msg_013,notify,payment,Payment-related information may require user attention.,0.84,message_0131;message_0408;message_0132;message_0009;message_0343
+msg_018,notify,promotion,"Business message without a strong interaction history, so it is treated as promotional.",0.84,message_0092;message_0091;message_0011;message_0244;message_0026
+msg_044,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0036;message_0250;message_0055;message_0249;message_0228
+msg_032,notify,event,Group event information relevant to the user.,0.84,message_0374;message_0176;message_0208;message_0207;message_0285
+msg_106,notify,personal,Similar personal conversations have previously been relevant to the user.,0.84,message_0234;message_0206;message_0205;message_0377;message_0295
+msg_006,notify,payment,Payment-related information may require user attention.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_109,notify,payment,Payment-related information may require user attention.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_108,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0275;message_0094;message_0093;message_0070;message_0069
+msg_019,notify,payment,Payment-related information may require user attention.,0.89,message_0275;message_0094;message_0093;message_0070;message_0069
+msg_088,mute,event,Group event detected from a muted group; it can be reviewed without immediate interruption.,0.5,message_0115;message_0232;message_0050;message_0383;message_0224
+msg_056,mute,event,Group event detected from a muted group; it can be reviewed without immediate interruption.,0.65,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_027,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0272;message_0109;message_0033;message_0110;message_0007
+msg_050,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0156;message_0155;message_0233;message_0409;message_0280
+msg_083,digest,event,Group event information relevant to the user.,0.75,message_0325;message_0324;message_0323;message_0219;message_0371
+msg_063,notify,payment,Payment-related information may require user attention.,0.84,message_0255;message_0037;message_0016;message_0254;message_0015
+msg_033,notify,promotion,"Business message without a strong interaction history, so it is treated as promotional.",0.84,message_0156;message_0155;message_0233;message_0409;message_0280
+msg_061,mute,greeting,Greeting message with low urgency.,0.65,message_0194;message_0193;message_0247;message_0246;message_0245
+msg_020,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0095;message_0333;message_0390;message_0332;message_0114
+msg_017,mute,payment,Payment-related information may require user attention.,0.56,message_0090;message_0089;message_0318;message_0317;message_0319
+msg_058,mute,forward,Highly forwarded content with lower priority.,0.65,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_026,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0074;message_0073;message_0032;message_0108;message_0186
+msg_047,notify,event,Group event information relevant to the user.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_046,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0411;message_0251;message_0253;message_0407;message_0087
+msg_042,notify,event,Group event information relevant to the user.,0.84,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_079,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0214;message_0173;message_0213;message_0053;message_0056
+msg_098,notify,personal,Similar personal conversations have previously been relevant to the user.,0.84,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_037,notify,event,Group event information relevant to the user.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_007,notify,promotion,"Business message without a strong interaction history, so it is treated as promotional.",0.84,message_0275;message_0094;message_0093;message_0070;message_0069
+msg_085,notify,promotion,"Business message without a strong interaction history, so it is treated as promotional.",0.89,message_0214;message_0173;message_0213;message_0053;message_0056
+msg_001,notify,promotion,"Business message without a strong interaction history, so it is treated as promotional.",0.84,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_021,notify,payment,Payment-related information may require user attention.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_028,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0017;message_0136;message_0135;message_0052;message_0034
+msg_012,notify,forward,Highly forwarded content with lower priority.,0.84,message_0194;message_0193;message_0247;message_0246;message_0245
+msg_064,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0411;message_0251;message_0253;message_0407;message_0087
+msg_103,notify,personal,Similar personal conversations have previously been relevant to the user.,0.84,message_0095;message_0333;message_0390;message_0332;message_0114
+msg_031,notify,event,Group event information relevant to the user.,0.84,message_0036;message_0250;message_0055;message_0249;message_0228
+msg_057,notify,event,Group event information relevant to the user.,0.84,message_0371;message_0370;message_0230;message_0229;message_0031
+msg_087,mute,event,Group event detected from a muted group; it can be reviewed without immediate interruption.,0.65,message_0391;message_0389;message_0212;message_0388;message_0211
+msg_067,notify,payment,Payment-related information may require user attention.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_039,notify,payment,Payment-related information may require user attention.,0.84,message_0255;message_0037;message_0016;message_0254;message_0015
+msg_082,notify,event,Group event information relevant to the user.,0.84,message_0035;message_0381;message_0047;message_0380;message_0322
+msg_066,notify,payment,Trusted business sent a payment-related update based on previous interactions.,0.99,message_0017;message_0136;message_0135;message_0052;message_0034
+msg_049,notify,business_update,Trusted business communication supported by previous user interaction.,0.94,message_0153;message_0292;message_0291;message_0154;message_0290
+msg_015,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0214;message_0173;message_0213;message_0053;message_0056
+msg_051,notify,payment,Trusted business sent a payment-related update based on previous interactions.,0.99,message_0017;message_0136;message_0135;message_0052;message_0034
+msg_097,notify,personal,Similar personal conversations have previously been relevant to the user.,0.84,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_089,digest,personal,Similar personal conversations have previously been relevant to the user.,0.75,message_0301;message_0300;message_0299;message_0396;message_0392
+msg_053,notify,payment,Payment-related information may require user attention.,0.84,message_0411;message_0251;message_0253;message_0407;message_0087
+msg_059,notify,payment,Payment-related information may require user attention.,0.84,message_0214;message_0173;message_0213;message_0053;message_0056
+msg_024,notify,payment,Trusted business sent a payment-related update based on previous interactions.,0.99,message_0017;message_0136;message_0135;message_0052;message_0034
+msg_072,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0214;message_0173;message_0213;message_0053;message_0056
+msg_036,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0128;message_0008;message_0127;message_0283;message_0126
+msg_076,notify,payment,Payment-related information may require user attention.,0.89,message_0374;message_0176;message_0208;message_0207;message_0285
+msg_055,notify,event,Group event information relevant to the user.,0.84,message_0349;message_0348;message_0347;message_0387;message_0386
+msg_102,notify,personal,Similar personal conversations have previously been relevant to the user.,0.84,message_0371;message_0370;message_0230;message_0229;message_0031
+msg_080,notify,event,Group event information relevant to the user.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_093,digest,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0349;message_0348;message_0347;message_0387;message_0386
+msg_034,mute,promotion,"Business message without a strong interaction history, so it is treated as promotional.",0.65,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_035,notify,payment,Trusted business sent a payment-related update based on previous interactions.,0.99,message_0128;message_0008;message_0127;message_0283;message_0126
+msg_101,notify,personal,Similar personal conversations have previously been relevant to the user.,0.84,message_0371;message_0370;message_0230;message_0229;message_0031
+msg_041,notify,promotion,"Business message without a strong interaction history, so it is treated as promotional.",0.89,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_011,mute,event,Group event detected from a muted group; it can be reviewed without immediate interruption.,0.65,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_110,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0035;message_0381;message_0047;message_0380;message_0322
+msg_095,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0411;message_0251;message_0253;message_0407;message_0087
+msg_074,mute,payment,Payment-related information may require user attention.,0.65,message_0391;message_0389;message_0212;message_0388;message_0211
+msg_073,notify,scam,Message contains credential-request patterns that indicate a potential phishing attempt.,0.99,message_0411;message_0251;message_0253;message_0407;message_0087
+msg_054,notify,payment,Payment-related information may require user attention.,0.84,message_0391;message_0389;message_0212;message_0388;message_0211
+msg_068,digest,event,Group event information relevant to the user.,0.75,message_0192;message_0191;message_0289;message_0288;message_0287
+msg_100,notify,payment,Payment-related information may require user attention.,0.84,message_0036;message_0250;message_0055;message_0249;message_0228
+msg_062,notify,event,Group event information relevant to the user.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_096,digest,personal,Similar personal conversations have previously been relevant to the user.,0.75,message_0353;message_0405;message_0355;message_0354;message_0095
+msg_043,notify,forward,Highly forwarded content with lower priority.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
+msg_077,notify,payment,Payment-related information may require user attention.,0.84,message_0255;message_0037;message_0016;message_0254;message_0015
+msg_081,notify,event,Group event information relevant to the user.,0.84,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_025,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0078;message_0054;message_0057;message_0077;message_0172
+msg_084,notify,business_update,Trusted business communication supported by previous user interaction.,0.99,message_0391;message_0389;message_0212;message_0388;message_0211
+msg_022,notify,payment,Payment-related information may require user attention.,0.84,message_0152;message_0271;message_0410;message_0151;message_0270
