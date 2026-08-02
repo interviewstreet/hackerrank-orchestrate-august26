@@ -8,12 +8,15 @@ notification action, which remains the deterministic routing policy's responsibi
 from __future__ import annotations
 
 import base64
+from contextlib import contextmanager
 import json
 import mimetypes
 import os
 import re
+import shutil
+import tempfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from media_normalizer import MediaNormalizationError, ProviderOutput
 
@@ -69,6 +72,46 @@ def _openai_error_detail(exc: Exception) -> str:
         return "OpenAI temporarily rate-limited the request. Retry after a short pause."
 
     return f"OpenAI request failed: {type(exc).__name__}: {exc}"
+
+
+def _detected_audio_suffix(path: Path) -> str:
+    """Detect the real audio container instead of trusting the dataset suffix."""
+
+    header = path.read_bytes()[:16]
+    if header.startswith(b"RIFF") and header[8:12] == b"WAVE":
+        return ".wav"
+    if header.startswith(b"fLaC"):
+        return ".flac"
+    if header.startswith(b"OggS"):
+        return ".ogg"
+    if header.startswith(b"\x1aE\xdf\xa3"):
+        return ".webm"
+    if len(header) >= 12 and header[4:8] == b"ftyp":
+        return ".m4a"
+    if header.startswith(b"ID3") or (
+        len(header) >= 2 and header[0] == 0xFF and (header[1] & 0xE0) == 0xE0
+    ):
+        return ".mp3"
+    return path.suffix.lower()
+
+
+@contextmanager
+def _prepared_audio_path(path: Path) -> Iterator[Path]:
+    """Yield a copy whose extension matches its actual container when necessary."""
+
+    detected_suffix = _detected_audio_suffix(path)
+    if detected_suffix == path.suffix.lower():
+        yield path
+        return
+
+    # The supplied challenge files all use .mp3 names, even when the bytes are WAV
+    # or M4A. The transcription endpoint supports those containers, but multipart
+    # metadata is inferred from the filename. Renaming a temporary copy is enough;
+    # no transcoding or extra audio library is required.
+    with tempfile.TemporaryDirectory(prefix="orchestrate-audio-") as directory:
+        prepared = Path(directory) / f"{path.stem}{detected_suffix}"
+        shutil.copyfile(path, prepared)
+        yield prepared
 
 
 class OpenAIMediaProvider:
@@ -152,8 +195,9 @@ class OpenAIMediaProvider:
         if self.language:
             request["language"] = self.language
         try:
-            with path.open("rb") as audio_file:
-                transcript = self.client.audio.transcriptions.create(file=audio_file, **request)
+            with _prepared_audio_path(path) as upload_path:
+                with upload_path.open("rb") as audio_file:
+                    transcript = self.client.audio.transcriptions.create(file=audio_file, **request)
         except Exception as exc:  # noqa: BLE001 - normalized into a stable domain error.
             raise MediaNormalizationError(_openai_error_detail(exc)) from exc
 
