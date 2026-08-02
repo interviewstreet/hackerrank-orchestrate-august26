@@ -1,6 +1,6 @@
-# Message Notification Router — Structured Baseline
+# Message Notification Router — Evidence-Aware Baseline
 
-This directory contains the runnable foundation and structured-context slices for the HackerRank Orchestrate challenge. The system loads and validates the participant-facing dataset, constructs typed recipient and source context, generates deterministic baseline predictions, records inspectable decision traces, validates the exact submission contract, and evaluates against `sample_messages.csv`.
+This directory contains the runnable foundation, structured-context, and historical-evidence slices for the HackerRank Orchestrate challenge. The system validates the participant-facing dataset, constructs typed recipient and source context, retrieves relevant recipient-scoped history, generates deterministic baseline predictions, records inspectable decision traces, validates the exact submission contract, and evaluates against `sample_messages.csv`.
 
 ## Requirements
 
@@ -19,11 +19,9 @@ Run from the repository root:
 python code/main.py --dataset dataset --output output.csv
 ```
 
-The command preserves the row order from `dataset/messages.csv` and writes the exact required columns.
+The command preserves the row order from `dataset/messages.csv`, writes the exact required columns, and reports how many predictions use historical evidence.
 
 ## Export decision traces
-
-Use the optional JSONL trace output while developing or reviewing predictions:
 
 ```bash
 python code/main.py \
@@ -32,7 +30,20 @@ python code/main.py \
   --trace-output traces.jsonl
 ```
 
-Each JSON line contains the typed recipient, group, business and sender context; classification factors; decisive routing factors; policy adjustments; and final decision. The trace file is a development artefact and is not part of the required submission.
+Each JSON line contains typed recipient, group, business, and sender context; classification and routing factors; ranked evidence candidates and score components; policy adjustments; and the final decision. The trace file is a development artefact and is not part of the required submission.
+
+## Historical evidence retrieval
+
+Evidence retrieval applies hard eligibility rules before scoring:
+
+- the historical message must belong to the same recipient;
+- it must predate the incoming message;
+- the current message and duplicates are excluded;
+- at most three sufficiently relevant IDs are emitted.
+
+Candidates are ranked using source match, TF-IDF text similarity, conversation-type match, historical reaction strength, and recency. Weak candidates are omitted rather than forcing evidence onto every row. Historical reactions are treated as noisy preference signals, not labels.
+
+The baseline uses evidence conservatively. Matching history can strengthen confidence. Strong same-source history may choose the action for media whose content has not yet been normalized, but history cannot override explicit scam, spam, or credible urgency classifications.
 
 ## Evaluate the baseline
 
@@ -40,7 +51,7 @@ Each JSON line contains the typed recipient, group, business and sender context;
 python code/evaluate.py --dataset dataset
 ```
 
-This reports action accuracy, message-type accuracy, joint accuracy, macro F1, confidence diagnostics, confusion matrices and individual errors on the solved examples.
+This reports action accuracy, message-type accuracy, joint accuracy, macro F1, confidence diagnostics, confusion matrices, individual errors, evidence hit rate, evidence exact-set match, and correct `none` handling on the solved examples.
 
 ## Run tests
 
@@ -48,16 +59,16 @@ This reports action accuracy, message-type accuracy, joint accuracy, macro F1, c
 python -m pytest code/tests
 ```
 
-The current suite covers dataset loading, history/event consistency, safe media references, output validation, DND calculations, notification fatigue, structured business and sender context, decision factors and JSONL trace serialization.
+The suite covers dataset loading, temporal and recipient isolation, safe media references, output validation, DND calculations, notification fatigue, typed context, TF-IDF similarity, evidence ranking and thresholds, decision factors, and JSONL trace serialization.
 
 ## Current scope
 
-The deterministic baseline now uses explicit typed context and auditable decision traces. It intentionally does not yet:
+The deterministic baseline intentionally does not yet:
 
 - analyse image contents;
 - transcribe voice notes;
-- retrieve historical evidence;
 - call an LLM;
-- calibrate confidence statistically.
+- calibrate confidence statistically;
+- learn an online preference model.
 
-Those capabilities will be added as later vertical slices while preserving the current CLI, trace contract and output contract.
+Those capabilities will be added as later vertical slices while preserving the CLI, trace contract, and output contract.
