@@ -1,0 +1,111 @@
+message_id,action,message_type,reason,confidence,evidence_message_ids
+msg_023,notify,payment,The message contains payment or transaction information.,0.82,message_0243;message_0102;message_0101
+msg_091,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0238;message_0320;message_0321
+msg_090,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0339;message_0338;message_0340
+msg_048,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0151;message_0100;message_0152
+msg_040,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0136;message_0135;message_0367
+msg_075,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0205;message_0206;message_0294
+msg_005,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0065;message_0049;message_0382
+msg_104,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0224;message_0050;message_0383
+msg_069,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0080;message_0177;message_0193
+msg_107,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0369;message_0213;message_0056
+msg_070,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0369;message_0221;message_0235
+msg_003,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0400;message_0031;message_0061
+msg_099,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0227;message_0250;message_0222
+msg_008,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0296;message_0072;message_0071
+msg_092,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0346;message_0344;message_0345
+msg_060,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0284;message_0176;message_0375
+msg_004,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0246;message_0245;message_0005
+msg_030,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0115;message_0335;message_0050
+msg_045,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0061;message_0146;message_0400
+msg_052,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0207;message_0208;message_0159
+msg_009,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0074;message_0032;message_0073
+msg_071,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0197;message_0273;message_0274
+msg_016,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0024;message_0147;message_0148
+msg_065,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0261;message_0260;message_0185
+msg_038,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0132;message_0131;message_0009
+msg_086,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0006;message_0144;message_0118
+msg_014,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0258;message_0018;message_0017
+msg_094,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0356;message_0048;message_0357
+msg_029,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0095;message_0113;message_0401
+msg_105,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0373;message_0233;message_0122
+msg_002,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0003;message_0266;message_0041
+msg_010,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0011;message_0242;message_0075
+msg_078,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0220;message_0163;message_0211
+msg_013,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0081;message_0009;message_0341
+msg_018,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0026;message_0102;message_0092
+msg_044,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0143;message_0006;message_0144
+msg_032,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0119;message_0285;message_0374
+msg_106,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0234;message_0376;message_0205
+msg_006,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0029;message_0044;message_0067
+msg_109,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0151;message_0097;message_0067
+msg_108,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0094;message_0093;message_0277
+msg_019,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0277;message_0275;message_0276
+msg_088,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0232;message_0025;message_0050
+msg_056,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0359;message_0226;message_0167
+msg_027,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0007;message_0033;message_0272
+msg_050,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0279;message_0278;message_0155
+msg_083,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0219;message_0325;message_0324
+msg_063,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0364;message_0254;message_0015
+msg_033,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0121;message_0278;message_0279
+msg_061,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0080;message_0177;message_0193
+msg_020,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0114;message_0096;message_0333
+msg_017,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0090;message_0319;message_0317
+msg_058,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0040;message_0241;message_0039
+msg_026,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0032;message_0107;message_0261
+msg_047,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0271;message_0151;message_0098
+msg_046,digest,urgent,The message does not appear to require immediate attention.,0.6,message_0148;message_0024;message_0147
+msg_042,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0058;message_0140;message_0217
+msg_079,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0369;message_0221;message_0023
+msg_098,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0168;message_0359;message_0226
+msg_037,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0001;message_0020;message_0410
+msg_007,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0070;message_0275;message_0276
+msg_085,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0213;message_0199;message_0196
+msg_001,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0057;message_0139;message_0240
+msg_021,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0099;message_0151;message_0029
+msg_028,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0034;message_0402;message_0257
+msg_012,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0079;message_0194;message_0178
+msg_064,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0087;message_0183;message_0201
+msg_103,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0065;message_0382;message_0049
+msg_031,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0227;message_0055;message_0250
+msg_057,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0169;message_0059;message_0003
+msg_087,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0220;message_0223;message_0164
+msg_067,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0098;message_0068;message_0029
+msg_039,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0364;message_0365;message_0051
+msg_082,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0218;message_0321;message_0380
+msg_066,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0257;message_0402;message_0052
+msg_049,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0154;message_0291;message_0153
+msg_015,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0221;message_0023;message_0045
+msg_051,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0257;message_0402;message_0052
+msg_097,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0054;message_0225;message_0167
+msg_089,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0301;message_0299;message_0300
+msg_053,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0411;message_0161;message_0253
+msg_059,notify,event,The message contains potentially time-sensitive event information.,0.78,message_0412;message_0221;message_0263
+msg_024,digest,promotion,The message appears to be a promotional or marketing message.,0.8,message_0257;message_0402;message_0052
+msg_072,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0023;message_0045;message_0369
+msg_036,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0283;message_0127;message_0281
+msg_076,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0207;message_0208;message_0159
+msg_055,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0166;message_0387;message_0386
+msg_102,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0230;message_0371;message_0059
+msg_080,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0216;message_0150;message_0130
+msg_093,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0398;message_0348;message_0347
+msg_034,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0013;message_0014;message_0241
+msg_035,digest,urgent,The message does not appear to require immediate attention.,0.6,message_0281;message_0125;message_0283
+msg_101,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0229;message_0370;message_0268
+msg_041,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0137;message_0138;message_0239
+msg_011,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0014;message_0013;message_0171
+msg_110,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0238;message_0320;message_0321
+msg_095,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0087;message_0183;message_0201
+msg_074,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0203;message_0389;message_0204
+msg_073,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0147;message_0183;message_0087
+msg_054,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0389;message_0358;message_0220
+msg_068,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0191;message_0287;message_0289
+msg_100,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0362;message_0228;message_0117
+msg_062,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0043;message_0129;message_0029
+msg_096,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0405;message_0353;message_0354
+msg_043,digest,forward,The message is forwarded content and may not require an immediate notification.,0.7,message_0269;message_0150;message_0216
+msg_077,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0051;message_0403;message_0364
+msg_081,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0028;message_0057;message_0359
+msg_025,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0239;message_0004;message_0105
+msg_084,digest,unknown,The message does not appear to require immediate attention.,0.6,message_0220;message_0223;message_0164
+msg_022,digest,greeting,The message does not appear to require immediate attention.,0.6,message_0151;message_0099;message_0098
