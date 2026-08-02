@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,,,,,
-msg_091,,,,,
-msg_090,,,,,
-msg_048,,,,,
-msg_040,,,,,
-msg_075,,,,,
-msg_005,,,,,
-msg_104,,,,,
-msg_069,,,,,
-msg_107,,,,,
-msg_070,,,,,
-msg_003,,,,,
-msg_099,,,,,
-msg_008,,,,,
-msg_092,,,,,
-msg_060,,,,,
-msg_004,,,,,
-msg_030,,,,,
-msg_045,,,,,
-msg_052,,,,,
-msg_009,,,,,
-msg_071,,,,,
-msg_016,,,,,
-msg_065,,,,,
-msg_038,,,,,
-msg_086,,,,,
-msg_014,,,,,
-msg_094,,,,,
-msg_029,,,,,
-msg_105,,,,,
-msg_002,,,,,
-msg_010,,,,,
-msg_078,,,,,
-msg_013,,,,,
-msg_018,,,,,
-msg_044,,,,,
-msg_032,,,,,
-msg_106,,,,,
-msg_006,,,,,
-msg_109,,,,,
-msg_108,,,,,
-msg_019,,,,,
-msg_088,,,,,
-msg_056,,,,,
-msg_027,,,,,
-msg_050,,,,,
-msg_083,,,,,
-msg_063,,,,,
-msg_033,,,,,
-msg_061,,,,,
-msg_020,,,,,
-msg_017,,,,,
-msg_058,,,,,
-msg_026,,,,,
-msg_047,,,,,
-msg_046,,,,,
-msg_042,,,,,
-msg_079,,,,,
-msg_098,,,,,
-msg_037,,,,,
-msg_007,,,,,
-msg_085,,,,,
-msg_001,,,,,
-msg_021,,,,,
-msg_028,,,,,
-msg_012,,,,,
-msg_064,,,,,
-msg_103,,,,,
-msg_031,,,,,
-msg_057,,,,,
-msg_087,,,,,
-msg_067,,,,,
-msg_039,,,,,
-msg_082,,,,,
-msg_066,,,,,
-msg_049,,,,,
-msg_015,,,,,
-msg_051,,,,,
-msg_097,,,,,
-msg_089,,,,,
-msg_053,,,,,
-msg_059,,,,,
-msg_024,,,,,
-msg_072,,,,,
-msg_036,,,,,
-msg_076,,,,,
-msg_055,,,,,
-msg_102,,,,,
-msg_080,,,,,
-msg_093,,,,,
-msg_034,,,,,
-msg_035,,,,,
-msg_101,,,,,
-msg_041,,,,,
-msg_011,,,,,
-msg_110,,,,,
-msg_095,,,,,
-msg_074,,,,,
-msg_073,,,,,
-msg_054,,,,,
-msg_068,,,,,
-msg_100,,,,,
-msg_062,,,,,
-msg_096,,,,,
-msg_043,,,,,
-msg_077,,,,,
-msg_081,,,,,
-msg_025,,,,,
-msg_084,,,,,
-msg_022,,,,,
+msg_023,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.85,message_0243;message_0102
+msg_091,mute,scam,This is the first message from the sender and it asks for sensitive verification or payment.,0.92,none
+msg_090,digest,unknown,"The sender is unfamiliar, but the message does not show urgency, payment pressure, or safety risk.",0.82,none
+msg_048,mute,scam,The message uses fake urgency or fake penalty threats to push the user into paying.,0.91,message_0151;message_0152
+msg_040,mute,greeting,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.88,message_0136;message_0135
+msg_075,notify,business_update,A verified business is sending an update that matches the user's recent order history.,0.9,message_0206;message_0205
+msg_005,digest,unknown,The message does not contain immediate action triggers or safety risks.,0.8,message_0065;message_0049
+msg_104,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.85,message_0224;message_0050
+msg_069,mute,greeting,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.88,message_0193;message_0177
+msg_107,mute,scam,"The message tries to instruct the router, but the routing decision should be based on the actual content and risk.",0.95,message_0369;message_0056
+msg_070,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.94,message_0085;message_0213
+msg_003,notify,business_update,A verified business is sending an update that matches the user's recent order history.,0.9,message_0400;message_0031
+msg_099,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.85,message_0227
+msg_008,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.85,message_0296;message_0072
+msg_092,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.9,message_0346;message_0344
+msg_060,digest,unknown,The message does not contain immediate action triggers or safety risks.,0.8,message_0284;message_0176
+msg_004,notify,event,A verified business is sending a reminder that matches the user's recent booking history.,0.89,message_0005;message_0245
+msg_030,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.87,message_0115;message_0335
+msg_045,digest,unknown,The message does not contain immediate action triggers or safety risks.,0.8,message_0146
+msg_052,mute,spam,"The sender domain does not match the official business domain, indicating a potential spoofing attempt.",0.92,message_0208;message_0207
+msg_009,digest,unknown,The message does not contain immediate action triggers or safety risks.,0.8,message_0074
+msg_071,digest,personal,The message is safe casual chat with no urgent action required.,0.87,message_0197
+msg_016,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.94,message_0024
+msg_065,digest,promotion,The message is promotional but matches a topic or business the user has opted into.,0.86,message_0261;message_0186
+msg_038,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0132;message_0131
+msg_086,notify,business_update,A verified business is sending an update that matches the user's recent order history.,0.9,message_0222
+msg_014,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.9,message_0017;message_0258
+msg_094,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.9,message_0356;message_0357
+msg_029,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0095;message_0113
+msg_105,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0233;message_0373
+msg_002,notify,personal,The sender directly asks this user for a response or urgent action.,0.88,message_0003;message_0266
+msg_010,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.85,message_0242;message_0011
+msg_078,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,none
+msg_013,digest,promotion,"The offer is potentially relevant, but it does not need immediate attention.",0.86,none
+msg_018,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0026;message_0092
+msg_044,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.94,message_0143;message_0144
+msg_032,digest,event,"The message is useful group notice, but it is not urgent enough to interrupt the user.",0.86,message_0119;message_0285
+msg_106,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.85,message_0234;message_0376
+msg_006,digest,event,"The message is useful group notice, but it is not urgent enough to interrupt the user.",0.86,message_0029;message_0044
+msg_109,mute,scam,The message uses fake urgency or fake penalty threats to push the user into paying.,0.91,message_0151;message_0152
+msg_108,mute,spam,"The sender domain does not match the official business domain, indicating a potential spoofing attempt.",0.92,message_0094;message_0093
+msg_019,mute,spam,"The sender domain does not match the official business domain, indicating a potential spoofing attempt.",0.92,message_0094
+msg_088,notify,urgent,A close contact sent a short urgent request that should interrupt the user.,0.87,message_0224;message_0050
+msg_056,notify,event,The message contains a direct mention or urgent operational dependency that requires immediate attention.,0.91,message_0167;message_0168
+msg_027,digest,promotion,The message is promotional but matches a topic or business the user has opted into.,0.86,message_0007;message_0272
+msg_050,notify,event,A verified business is sending a reminder that matches the user's recent booking history.,0.89,message_0279;message_0155
+msg_083,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.87,message_0219
+msg_063,mute,scam,The message uses fake support language and account-blocking pressure to push the user into action.,0.93,none
+msg_033,digest,greeting,The message is a harmless greeting that can be read later.,0.87,message_0121
+msg_061,mute,greeting,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.88,message_0193;message_0177
+msg_020,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.94,message_0114;message_0096
+msg_017,digest,payment,The message is a non-urgent payment reminder or receipt notice.,0.87,message_0090
+msg_058,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0040;message_0241
+msg_026,mute,spam,"The sender domain does not match the official business domain, indicating a potential spoofing attempt.",0.92,message_0032;message_0107
+msg_047,digest,event,"The message is useful group notice, but it is not urgent enough to interrupt the user.",0.86,message_0151
+msg_046,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.94,message_0148;message_0147
+msg_042,notify,urgent,A time-sensitive operational notice requires immediate action from the user.,0.89,message_0140
+msg_079,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.94,message_0045;message_0023
+msg_098,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.85,message_0168;message_0359
+msg_037,notify,urgent,A time-sensitive operational notice requires immediate action from the user.,0.89,message_0001
+msg_007,digest,personal,The message is safe casual chat with no urgent action required.,0.87,none
+msg_085,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.94,message_0221
+msg_001,notify,urgent,A time-sensitive operational notice requires immediate action from the user.,0.89,message_0057;message_0240
+msg_021,digest,payment,The message is a non-urgent payment reminder or receipt notice.,0.87,message_0029;message_0044
+msg_028,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.9,message_0034;message_0112
+msg_012,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0079;message_0247
+msg_064,digest,unknown,The message does not contain immediate action triggers or safety risks.,0.8,none
+msg_103,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.85,message_0065;message_0382
+msg_031,digest,unknown,The message does not contain immediate action triggers or safety risks.,0.8,none
+msg_057,notify,urgent,The message contains a direct mention or urgent operational dependency that requires immediate attention.,0.91,message_0003;message_0059
+msg_087,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.86,none
+msg_067,digest,payment,The message is a non-urgent payment reminder or receipt notice.,0.87,message_0068;message_0098
+msg_039,notify,event,The message contains a direct mention or urgent operational dependency that requires immediate attention.,0.91,message_0051;message_0037
+msg_082,notify,urgent,A close contact sent a short urgent request that should interrupt the user.,0.87,message_0218;message_0397
+msg_066,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.9,message_0188
+msg_049,notify,business_update,A verified business is sending an update that matches the user's recent order history.,0.9,message_0154;message_0291
+msg_015,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.94,message_0045;message_0023
+msg_051,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.9,message_0257;message_0104
+msg_097,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.88,message_0225;message_0054
+msg_089,notify,event,A time-sensitive operational notice requires immediate action from the user.,0.89,none
+msg_053,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0411;message_0161
+msg_059,digest,unknown,The message does not contain immediate action triggers or safety risks.,0.8,message_0045;message_0023
+msg_024,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.9,message_0257;message_0104
+msg_072,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.94,message_0045;message_0023
+msg_036,mute,spam,"The sender domain does not match the official business domain, indicating a potential spoofing attempt.",0.92,message_0283;message_0127
+msg_076,mute,spam,"The sender domain does not match the official business domain, indicating a potential spoofing attempt.",0.92,message_0208;message_0207
+msg_055,notify,urgent,The sender directly asks this user for a response or urgent action.,0.88,message_0166
+msg_102,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.85,message_0230;message_0371
+msg_080,notify,urgent,A time-sensitive operational notice requires immediate action from the user.,0.89,message_0180;message_0130
+msg_093,notify,business_update,A verified business is sending an update that matches the user's recent order history.,0.9,message_0348;message_0347
+msg_034,mute,greeting,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.88,message_0013;message_0014
+msg_035,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.85,message_0281;message_0125
+msg_101,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.85,message_0229;message_0370
+msg_041,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.85,message_0137;message_0138
+msg_011,mute,greeting,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.88,message_0014;message_0013
+msg_110,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.85,message_0238
+msg_095,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.85,message_0183;message_0201
+msg_074,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0203;message_0358
+msg_073,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,none
+msg_054,mute,scam,The message uses fake urgency or fake penalty threats to push the user into paying.,0.91,message_0164;message_0163
+msg_068,digest,personal,The message is safe casual chat with no urgent action required.,0.87,message_0191
+msg_100,notify,event,The message contains a direct mention or urgent operational dependency that requires immediate attention.,0.91,message_0362;message_0228
+msg_062,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0043
+msg_096,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.88,none
+msg_043,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.89,message_0269
+msg_077,notify,event,A school admin sent a same-day operational update that the user is likely to need immediately.,0.89,message_0051;message_0037
+msg_081,notify,urgent,A close contact sent a short urgent request that should interrupt the user.,0.87,message_0217
+msg_025,notify,business_update,A verified business is sending an update that matches the user's recent order history.,0.9,message_0004;message_0239
+msg_084,mute,spam,The user has opted out of or repeatedly dismissed similar marketing messages.,0.88,none
+msg_022,digest,payment,The message is a non-urgent payment reminder or receipt notice.,0.87,message_0151;message_0099
