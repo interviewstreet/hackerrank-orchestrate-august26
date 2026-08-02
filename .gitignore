@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.idea/
+.vscode/
+
+# Ignore raw input dataset files, track only dataset/output.csv
+dataset/*
+!dataset/output.csv
+
+# Ignore interview prep guide
+interview_prep_guide.md

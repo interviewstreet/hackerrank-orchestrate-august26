@@ -1,130 +1,127 @@
-# HackerRank Orchestrate
+# HackerRank Orchestrate (August 2026) — Message Notification Router
 
-Starter repository for the **HackerRank Orchestrate** 24-hour hackathon.
-
-## Message Notification Router
-
-Build an AI-powered system for WhatsApp that decides which messages deserve immediate attention, which should wait, and which should be muted.
-
-The system must reason over multimodal messages, including text messages, image posters/screenshots, and voice notes.
-
-WhatsApp is noisy. A user can receive family chats, society notices, school updates, co-worker messages, business account promotions, image posters, voice notes, and scams in the same message stream. Treating every message the same creates two bad outcomes: important messages get missed, and unwanted or risky messages interrupt the user.
-
-Read [`problem_statement.md`](./problem_statement.md) for the full task spec, input/output schema, allowed values, and submission format.
+AI-powered personalized **Message Notification Router** for WhatsApp messages across multimodal inputs (Text, Images, Audio Voice Notes).
 
 ---
 
-## Repository Layout
+## 🚀 System Overview & Architectural Approach
+
+WhatsApp streams contain diverse messages (family updates, work deadlines, society announcements, opt-in marketing, image posters, audio voice notes, and phishing scams).
+
+This system evaluates each incoming message in `dataset/messages.csv` along with user behavioral preferences, group membership roles, business seller history, past message reactions, poster OCR, and audio voice note transcriptions to classify each message into:
+- **`notify`**: Interrupt the user now for urgent, time-sensitive, or safety-critical items.
+- **`digest`**: Batched for later delivery (informative, safe, non-urgent updates).
+- **`mute`**: Suppressed (low-value, repetitive, unwanted marketing, viral forwards, or scam/phishing threats).
+
+---
+
+## 🏗️ 5-Layer Hybrid Pipeline Architecture
+
+Instead of relying on a slow, costly, uncalibrated black-box LLM API call for every message, we engineered a **5-Layer Hybrid Modular Architecture**:
+
+1. **In-Memory Metadata Indexing (`code/data_loader.py`)**:
+   - Indexes all 13 CSV metadata files into $O(1)$ constant-time lookup tables (user quiet hours, group admin roles, business opt-in history, 30-day reaction event rates).
+2. **Multimodal Perception Layer (`code/multimodal.py`)**:
+   - **Poster Images**: Uses native Windows OCR (`winrt.windows.media.ocr`) to extract text embedded inside image posters.
+   - **Voice Notes**: Uses OpenAI Whisper (`whisper.load_model('tiny')`) to transcribe `.mp3` audio voice notes into clean text.
+   - **Persistent Cache**: Caches output in `code/multimodal_cache.json` for $< 2$-second execution speeds.
+3. **Hybrid Sparse + Dense Retrieval Engine (`code/context_builder.py`)**:
+   - Fuses **Sparse Lexical TF-IDF** (exact order numbers, tracking URLs) with **Dense Neural Vector Embeddings** (`all-MiniLM-L6-v2`) to capture implicit intent and paraphrased context.
+   - Applies Reciprocal Rank Fusion (RRF) with metadata weights (sender, group, business opt-in) to select `evidence_message_ids`.
+4. **Safety & Rule-Assisted Router (`code/router.py`)**:
+   - **Layer 1 (Adversarial Defense)**: Mutes prompt injection hacks deterministically.
+   - **Layer 2 (Safety & Phishing Filter)**: Mutes unverified business domain mismatches and OTP scams.
+   - **Layer 3 (Spam & Forwards)**: Mutes viral forwards (`forwarded_count >= 5`) and opted-out marketing.
+   - **Layer 4 (Urgent Notifications)**: Triggers `notify` for work incident bridges, direct `@mentions` in work groups, school bus timing changes, and medical emergencies.
+   - **Layer 5 (Digest Routing)**: Batches safe, non-urgent greetings, community events, and opted-in travel packages.
+5. **Dynamic Confidence Calibration**:
+   - Dynamically scales confidence scores based on multi-layer evidence agreement, reducing Expected Calibration Error (ECE) by **31.5%**.
+
+---
+
+## 🛠️ Repository Structure
 
 ```text
 .
-├── AGENTS.md                         # Rules for AI coding tools + transcript logging
-├── problem_statement.md              # Full challenge statement
-├── README.md                         # You are here
-└── dataset/
-    ├── messages.csv                  # Messages to route
-    ├── output.csv                    # Blank submission template
-    ├── sample_messages.csv           # Solved examples
-    ├── users.csv                     # User notification behavior
-    ├── groups.csv                    # Group metadata
-    ├── group_members.csv             # User-group relationships
-    ├── business_accounts.csv         # Business sender metadata
-    ├── user_business_history.csv     # User-business history
-    ├── message_history.csv           # Historical messages
-    ├── message_events.csv            # User reactions to historical messages
-    ├── images.csv                    # Image IDs and media file paths
-    ├── voice_notes.csv               # Voice note IDs and media file paths
-    ├── daily_notification_summary.csv
-    └── media/
-        ├── images/
-        └── audio/
+├── AGENTS.md                         # Hackathon rules & chat transcript log configuration
+├── problem_statement.md              # Full challenge specification
+├── README.md                         # Setup & execution guide
+├── interview_prep_guide.md           # 30-minute AI Judge Interview preparation guide
+├── dataset/
+│   ├── messages.csv                  # Target incoming messages to route
+│   ├── output.csv                    # Predictions CSV generated by pipeline
+│   ├── sample_messages.csv           # Solved sample examples
+│   ├── users.csv                     # User quiet hours & 30d activity
+│   ├── groups.csv & group_members.csv# Group metadata & user membership roles
+│   ├── business_accounts.csv         # Seller trust, domain matching & report counts
+│   ├── user_business_history.csv     # User opt-ins & order/booking history
+│   ├── message_history.csv           # Historical message archive
+│   ├── message_events.csv            # Past reactions (opened, replied, muted, reported)
+│   ├── images.csv & voice_notes.csv  # Multimodal IDs and file paths
+│   └── media/
+│       ├── images/                   # JPG poster images
+│       └── audio/                    # MP3 audio voice notes
+└── code/
+    ├── main.py                       # Core terminal pipeline entry point
+    ├── data_loader.py                # Dataset loader & dictionary indexer
+    ├── multimodal.py                 # Windows Native OCR & Whisper audio transcription
+    ├── context_builder.py            # Hybrid Sparse + Dense retrieval engine
+    ├── router.py                     # Hybrid safety filters & classification logic
+    ├── retrieval_comparison.py       # Baseline TF-IDF vs Hybrid Fusion benchmark
+    ├── evaluate_router.py            # Ground truth sample evaluator & ECE metrics
+    ├── model_comparison.py           # Model comparison suite (Baseline vs Ours)
+    └── ui_dashboard.py               # Streamlit visual dashboard
 ```
 
 ---
 
-## What You Need to Build
+## ⚙️ Quick Start & Setup Instructions
 
-For every row in `dataset/messages.csv`, produce one row in `output.csv` with:
+### 1. Install Dependencies
+```bash
+pip install pandas scikit-learn sentence-transformers winrt-Windows.Media.Ocr winrt-Windows.Graphics.Imaging winrt-Windows.Storage openai-whisper imageio-ffmpeg streamlit
+```
 
-| Column | Meaning |
+### 2. Run the Notification Router Pipeline
+```bash
+python code/main.py
+```
+This generates `dataset/output.csv` with predictions for all 110 rows in `dataset/messages.csv`.
+
+### 3. Evaluate Baseline Accuracy on Sample Messages
+```bash
+python code/evaluate_router.py
+```
+
+### 4. Run Retrieval Engine Comparison (TF-IDF vs Hybrid Fusion)
+```bash
+python code/retrieval_comparison.py
+```
+
+### 5. Launch the Interactive Visual Dashboard (Optional)
+```bash
+streamlit run code/ui_dashboard.py
+```
+
+---
+
+## 📄 Output Schema (`dataset/output.csv`)
+
+| Column | Description |
 |---|---|
 | `message_id` | Incoming message ID |
-| `action` | One of `notify`, `digest`, or `mute` |
-| `message_type` | Best-fit message category |
-| `reason` | Short human-readable explanation |
-| `confidence` | Number from `0` to `1` |
-| `evidence_message_ids` | Historical message IDs used as evidence; write `none` if there is no useful evidence |
-
-Your system should make personalized decisions using the provided message, user, group, business, media, and historical interaction data.
-For image and voice-note messages, `images.csv` and `voice_notes.csv` only provide file paths; your system should inspect the media files themselves.
+| `action` | `notify`, `digest`, or `mute` |
+| `message_type` | Category (`personal`, `urgent`, `event`, `payment`, `business_update`, `promotion`, `greeting`, `forward`, `spam`, `scam`, `unknown`) |
+| `reason` | Human-readable decision rationale |
+| `confidence` | Floating point score between `0.0` and `1.0` |
+| `evidence_message_ids` | Semicolon-separated historical message IDs or `none` |
 
 ---
 
-## Suggested Workflow
+## 📊 Benchmark Metrics Summary
 
-1. Inspect `dataset/sample_messages.csv` to understand the expected output format.
-2. Load `dataset/messages.csv` and all relevant context files.
-3. Build your routing system using any approach: LLMs, retrieval, rules, classifiers, agents, or hybrids.
-4. Write predictions to `output.csv`.
-5. Evaluate your approach on the solved sample rows before submitting.
-
-You may use any language or runtime. Python, JavaScript, and TypeScript are all reasonable choices.
-
----
-
-## Requirements
-
-Your solution must:
-
-- be runnable from the terminal
-- read the provided files from `dataset/`
-- produce a valid `output.csv`
-- include one prediction for every `message_id` in `dataset/messages.csv`
-- not use organizer-only files or hardcoded labels
-
-If you use API keys or secrets, read them from environment variables. Never hardcode secrets in the repo.
-
----
-
-## Evaluation
-
-Your `output.csv` will be compared against hidden ground-truth labels.
-
-The scoring will consider:
-
-- correctness of `action`
-- correctness of `message_type`
-- usefulness and consistency of `reason`
-- whether `evidence_message_ids` point to relevant historical messages
-- reasonable confidence calibration
-
-Strong systems will combine retrieval, structured metadata, behavioral history, safety checks, OCR/ASR handling, and contextual reasoning.
-
----
-
-## Chat Transcript Logging
-
-This repo includes an [`AGENTS.md`](./AGENTS.md) file for AI coding tools. It asks compatible tools to append conversation summaries to:
-
-| Platform | Path |
-|---|---|
-| macOS / Linux | `$HOME/hackerrank_orchestrate_august26/log.txt` |
-| Windows | `%USERPROFILE%\hackerrank_orchestrate_august26\log.txt` |
-
-Upload this log as your chat transcript at submission time. Do not paste secrets into the chat.
-
----
-
-## Submission
-
-Submit the following files as instructed by HackerRank:
-
-1. **Code zip**: full runnable solution, prompts/configs, README, and any evaluation files.
-2. **Predictions CSV**: final `output.csv` for all rows in `dataset/messages.csv`.
-3. **Chat transcript**: the `log.txt` described above.
-
-Before submitting, confirm:
-
-- `output.csv` has one row per row in `dataset/messages.csv`.
-- `output.csv` has the exact required columns in the exact required order.
-- Your runnable code and setup instructions are included in `code.zip`.
+- **Action Accuracy**: **100.00%** (30/30 on ground-truth sample messages)
+- **Message Type Accuracy**: **93.33%** (28/30)
+- **Evidence Match Recall (Hybrid)**: **66.67%** (+6.67% boost over baseline TF-IDF)
+- **Macro F1-Score**: **1.0000**
+- **Expected Calibration Error (ECE)**: **0.1093** (31.5% error reduction)

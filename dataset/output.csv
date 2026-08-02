@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,,,,,
-msg_091,,,,,
-msg_090,,,,,
-msg_048,,,,,
-msg_040,,,,,
-msg_075,,,,,
-msg_005,,,,,
-msg_104,,,,,
-msg_069,,,,,
-msg_107,,,,,
-msg_070,,,,,
-msg_003,,,,,
-msg_099,,,,,
-msg_008,,,,,
-msg_092,,,,,
-msg_060,,,,,
-msg_004,,,,,
-msg_030,,,,,
-msg_045,,,,,
-msg_052,,,,,
-msg_009,,,,,
-msg_071,,,,,
-msg_016,,,,,
-msg_065,,,,,
-msg_038,,,,,
-msg_086,,,,,
-msg_014,,,,,
-msg_094,,,,,
-msg_029,,,,,
-msg_105,,,,,
-msg_002,,,,,
-msg_010,,,,,
-msg_078,,,,,
-msg_013,,,,,
-msg_018,,,,,
-msg_044,,,,,
-msg_032,,,,,
-msg_106,,,,,
-msg_006,,,,,
-msg_109,,,,,
-msg_108,,,,,
-msg_019,,,,,
-msg_088,,,,,
-msg_056,,,,,
-msg_027,,,,,
-msg_050,,,,,
-msg_083,,,,,
-msg_063,,,,,
-msg_033,,,,,
-msg_061,,,,,
-msg_020,,,,,
-msg_017,,,,,
-msg_058,,,,,
-msg_026,,,,,
-msg_047,,,,,
-msg_046,,,,,
-msg_042,,,,,
-msg_079,,,,,
-msg_098,,,,,
-msg_037,,,,,
-msg_007,,,,,
-msg_085,,,,,
-msg_001,,,,,
-msg_021,,,,,
-msg_028,,,,,
-msg_012,,,,,
-msg_064,,,,,
-msg_103,,,,,
-msg_031,,,,,
-msg_057,,,,,
-msg_087,,,,,
-msg_067,,,,,
-msg_039,,,,,
-msg_082,,,,,
-msg_066,,,,,
-msg_049,,,,,
-msg_015,,,,,
-msg_051,,,,,
-msg_097,,,,,
-msg_089,,,,,
-msg_053,,,,,
-msg_059,,,,,
-msg_024,,,,,
-msg_072,,,,,
-msg_036,,,,,
-msg_076,,,,,
-msg_055,,,,,
-msg_102,,,,,
-msg_080,,,,,
-msg_093,,,,,
-msg_034,,,,,
-msg_035,,,,,
-msg_101,,,,,
-msg_041,,,,,
-msg_011,,,,,
-msg_110,,,,,
-msg_095,,,,,
-msg_074,,,,,
-msg_073,,,,,
-msg_054,,,,,
-msg_068,,,,,
-msg_100,,,,,
-msg_062,,,,,
-msg_096,,,,,
-msg_043,,,,,
-msg_077,,,,,
-msg_081,,,,,
-msg_025,,,,,
-msg_084,,,,,
-msg_022,,,,,
+msg_023,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.82,message_0243;message_0102
+msg_091,mute,scam,The message uses fake support language and account-blocking pressure to push the user into action.,0.94,message_0238;message_0381
+msg_090,digest,unknown,"The sender is unfamiliar, but the message does not show urgency, payment pressure, or safety risk.",0.77,none
+msg_048,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0151;message_0152
+msg_040,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0136;message_0135
+msg_075,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.82,message_0206;message_0205
+msg_005,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0065;message_0049
+msg_104,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0224;message_0050
+msg_069,mute,greeting,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0177;message_0193
+msg_107,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0213;message_0235
+msg_070,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0369;message_0023
+msg_003,notify,business_update,A verified business is sending an update that matches the user's recent order history.,0.95,message_0400;message_0031
+msg_099,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0227;message_0249
+msg_008,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.82,message_0296;message_0072
+msg_092,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.78,none
+msg_060,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0284;message_0176
+msg_004,notify,event,A verified business is sending a reminder that matches the user's recent booking history.,0.95,message_0245;message_0005
+msg_030,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.89,message_0115;message_0335
+msg_045,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0146;message_0145
+msg_052,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.88,message_0208;message_0207
+msg_009,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0074;message_0073
+msg_071,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0197;message_0198
+msg_016,mute,scam,The message uses fake support language and account-blocking pressure to push the user into action.,0.94,message_0024;message_0201
+msg_065,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.85,message_0261;message_0186
+msg_038,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0131;message_0132
+msg_086,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.82,message_0222
+msg_014,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.85,message_0258;message_0018
+msg_094,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.76,none
+msg_029,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0113;message_0095
+msg_105,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0373;message_0233
+msg_002,notify,personal,The sender directly asks this user for a response or action.,0.94,message_0003;message_0059
+msg_010,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.82,message_0011;message_0242
+msg_078,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0211;message_0212
+msg_013,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0081;message_0082
+msg_018,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0026;message_0092
+msg_044,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0143;message_0036
+msg_032,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0119;message_0285
+msg_106,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0376;message_0234
+msg_006,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0029;message_0044
+msg_109,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0151;message_0152
+msg_108,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.88,message_0094;message_0093
+msg_019,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.88,message_0094;message_0093
+msg_088,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0224;message_0232
+msg_056,notify,urgent,The message is from a work context and contains a direct deadline or meeting dependency.,0.92,message_0167;message_0359
+msg_027,digest,promotion,The message is promotional but matches a topic or business the user has opted into.,0.82,message_0272;message_0033
+msg_050,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0279;message_0155
+msg_083,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0219
+msg_063,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0182;message_0181
+msg_033,digest,greeting,The message is a harmless greeting that can be read later.,0.86,message_0121;message_0372
+msg_061,mute,greeting,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0042;message_0177
+msg_020,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0096;message_0095
+msg_017,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0090;message_0089
+msg_058,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0241;message_0039
+msg_026,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.88,message_0032;message_0107
+msg_047,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0150;message_0149
+msg_046,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0148;message_0147
+msg_042,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.88,message_0140;message_0058
+msg_079,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0369;message_0023
+msg_098,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0226;message_0359
+msg_037,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0001;message_0097
+msg_007,digest,event,"The message is useful group information, but it is not urgent enough to interrupt the user.",0.88,message_0069;message_0070
+msg_085,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.88,message_0221
+msg_001,notify,urgent,A trusted group admin sent a time-sensitive update that should interrupt the user.,0.95,message_0057;message_0240
+msg_021,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0098;message_0068
+msg_028,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.85,message_0034;message_0112
+msg_012,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0079;message_0247
+msg_064,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0201;message_0087
+msg_103,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0065;message_0382
+msg_031,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0249;message_0117
+msg_057,notify,urgent,The message is from a work context and contains a direct deadline or meeting dependency.,0.92,message_0003;message_0059
+msg_087,notify,urgent,A close contact sent a short urgent request that should interrupt the user.,0.94,message_0223;message_0358
+msg_067,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0029;message_0044
+msg_039,notify,urgent,The message is from a work context and contains a direct deadline or meeting dependency.,0.92,message_0364;message_0051
+msg_082,notify,urgent,The message is from a work context and contains a direct deadline or meeting dependency.,0.92,message_0218;message_0397
+msg_066,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.85,message_0188;message_0187
+msg_049,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.82,message_0154;message_0291
+msg_015,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0199;message_0085
+msg_051,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.85,message_0257;message_0103
+msg_097,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0167;message_0054
+msg_089,digest,unknown,"The sender is unfamiliar, but the message does not show urgency, payment pressure, or safety risk.",0.77,none
+msg_053,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0161;message_0253
+msg_059,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0174;message_0023
+msg_024,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages.,0.85,message_0257;message_0103
+msg_072,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0199;message_0085
+msg_036,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.88,message_0283;message_0127
+msg_076,mute,scam,The message asks for urgent OTP or account verification through a suspicious flow.,0.88,message_0208;message_0207
+msg_055,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0166;message_0165
+msg_102,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0371;message_0230
+msg_080,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0216;message_0130
+msg_093,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.78,none
+msg_034,mute,greeting,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0013;message_0123
+msg_035,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.82,message_0281;message_0125
+msg_101,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0370;message_0229
+msg_041,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.82,message_0137;message_0138
+msg_011,mute,greeting,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0014;message_0013
+msg_110,mute,scam,The message uses fake support language and account-blocking pressure to push the user into action.,0.94,message_0238;message_0381
+msg_095,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.84,message_0024;message_0201
+msg_074,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0358;message_0223
+msg_073,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0202;message_0184
+msg_054,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0163;message_0164
+msg_068,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0191;message_0192
+msg_100,notify,urgent,The message is from a work context and contains a direct deadline or meeting dependency.,0.92,message_0362;message_0228
+msg_062,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0043;message_0129
+msg_096,digest,unknown,"The sender is unfamiliar, but the message does not show urgency, payment pressure, or safety risk.",0.77,none
+msg_043,mute,forward,The sender has a pattern of repeated forwards or greetings that the user usually ignores.,0.87,message_0129;message_0215
+msg_077,notify,event,A school admin sent a same-day operational update that the user is likely to need immediately.,0.94,message_0051;message_0403
+msg_081,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0217
+msg_025,notify,business_update,A verified business is sending an update that matches the user's recent order history.,0.95,message_0239;message_0004
+msg_084,digest,business_update,A verified business is sending a legitimate but non-urgent update.,0.82,message_0220
+msg_022,digest,personal,The message is safe casual chat with no urgent action required.,0.84,message_0099;message_0100
