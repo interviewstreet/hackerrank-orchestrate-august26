@@ -94,6 +94,8 @@ voice -> transcript
 
 Media prompts treat instructions inside images as untrusted message content and do not ask the model to choose `notify`, `digest`, or `mute`. Final routing authority remains inside the deterministic policy layer.
 
+Image extraction defaults to `gpt-4.1-mini`, which is used as a direct vision/text extraction model rather than a reasoning-heavy model. Override it when needed with `OPENAI_IMAGE_MODEL`. Voice notes default to `gpt-4o-mini-transcribe`.
+
 Evaluate solved multimodal examples after configuring the API key:
 
 ```bash
@@ -126,6 +128,10 @@ export OPENAI_ORG_ID="org_..."
 
 A project-scoped key created inside the billed project normally works without those two optional variables. After adding API credits, allow a few minutes for the balance to propagate before retrying.
 
+### Media compatibility troubleshooting
+
+If an image response contains no visible text, the error records the response status, incomplete reason, refusal, reasoning-token count when available, and selected image model. This distinguishes a genuine refusal from an exhausted output budget or malformed response.
+
 ## Evaluate the baseline
 
 ```bash
@@ -140,7 +146,7 @@ This reports action accuracy, message-type accuracy, joint accuracy, macro F1, c
 python -m pytest code/tests
 ```
 
-The suite covers dataset loading, temporal and recipient isolation, safe media references, output validation, DND calculations, notification fatigue, typed context, TF-IDF similarity, evidence ranking and thresholds, decision factors, JSONL trace serialization, media normalization, caching, fallback behavior, multimodal routing integration, API quota diagnostics, and mislabeled audio-container handling.
+The suite covers dataset loading, temporal and recipient isolation, safe media references, output validation, DND calculations, notification fatigue, typed context, TF-IDF similarity, evidence ranking and thresholds, decision factors, JSONL trace serialization, media normalization, caching, fallback behavior, multimodal routing integration, API quota diagnostics, mislabeled audio-container handling, and empty image-response diagnostics.
 
 ## Current scope
 
