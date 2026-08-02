@@ -8,3 +8,6 @@ __pycache__/
 # Ignore raw input dataset files, track only dataset/output.csv
 dataset/*
 !dataset/output.csv
+
+# Ignore interview prep guide
+interview_prep_guide.md
