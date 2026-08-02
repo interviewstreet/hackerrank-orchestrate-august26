@@ -1,0 +1,9 @@
+pandas
+scikit-learn
+rapidfuzz
+pytesseract
+Pillow
+faster-whisper
+flask
+python-dotenv
+pytest

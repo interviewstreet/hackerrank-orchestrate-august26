@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,,,,,
-msg_091,,,,,
-msg_090,,,,,
-msg_048,,,,,
-msg_040,,,,,
-msg_075,,,,,
-msg_005,,,,,
-msg_104,,,,,
-msg_069,,,,,
-msg_107,,,,,
-msg_070,,,,,
-msg_003,,,,,
-msg_099,,,,,
-msg_008,,,,,
-msg_092,,,,,
-msg_060,,,,,
-msg_004,,,,,
-msg_030,,,,,
-msg_045,,,,,
-msg_052,,,,,
-msg_009,,,,,
-msg_071,,,,,
-msg_016,,,,,
-msg_065,,,,,
-msg_038,,,,,
-msg_086,,,,,
-msg_014,,,,,
-msg_094,,,,,
-msg_029,,,,,
-msg_105,,,,,
-msg_002,,,,,
-msg_010,,,,,
-msg_078,,,,,
-msg_013,,,,,
-msg_018,,,,,
-msg_044,,,,,
-msg_032,,,,,
-msg_106,,,,,
-msg_006,,,,,
-msg_109,,,,,
-msg_108,,,,,
-msg_019,,,,,
-msg_088,,,,,
-msg_056,,,,,
-msg_027,,,,,
-msg_050,,,,,
-msg_083,,,,,
-msg_063,,,,,
-msg_033,,,,,
-msg_061,,,,,
-msg_020,,,,,
-msg_017,,,,,
-msg_058,,,,,
-msg_026,,,,,
-msg_047,,,,,
-msg_046,,,,,
-msg_042,,,,,
-msg_079,,,,,
-msg_098,,,,,
-msg_037,,,,,
-msg_007,,,,,
-msg_085,,,,,
-msg_001,,,,,
-msg_021,,,,,
-msg_028,,,,,
-msg_012,,,,,
-msg_064,,,,,
-msg_103,,,,,
-msg_031,,,,,
-msg_057,,,,,
-msg_087,,,,,
-msg_067,,,,,
-msg_039,,,,,
-msg_082,,,,,
-msg_066,,,,,
-msg_049,,,,,
-msg_015,,,,,
-msg_051,,,,,
-msg_097,,,,,
-msg_089,,,,,
-msg_053,,,,,
-msg_059,,,,,
-msg_024,,,,,
-msg_072,,,,,
-msg_036,,,,,
-msg_076,,,,,
-msg_055,,,,,
-msg_102,,,,,
-msg_080,,,,,
-msg_093,,,,,
-msg_034,,,,,
-msg_035,,,,,
-msg_101,,,,,
-msg_041,,,,,
-msg_011,,,,,
-msg_110,,,,,
-msg_095,,,,,
-msg_074,,,,,
-msg_073,,,,,
-msg_054,,,,,
-msg_068,,,,,
-msg_100,,,,,
-msg_062,,,,,
-msg_096,,,,,
-msg_043,,,,,
-msg_077,,,,,
-msg_081,,,,,
-msg_025,,,,,
-msg_084,,,,,
-msg_022,,,,,
+msg_023,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.84,message_0263;message_0243;message_0407
+msg_091,mute,scam,"The message asks for urgent OTP, payment, or account verification through a suspicious flow.",0.85,message_0238
+msg_090,digest,unknown,The message is useful context but not urgent enough to interrupt the user right now.,0.69,none
+msg_048,notify,urgent,A trusted group admin sent a time-sensitive update that should interrupt the user.,0.74,message_0151
+msg_040,notify,personal,"The sender directly addresses this user, so it warrants immediate attention.",0.8,message_0016;message_0265
+msg_075,digest,promotion,The message is useful context but not urgent enough to interrupt the user right now.,0.79,message_0205;message_0206
+msg_005,notify,personal,"The sender directly addresses this user, so it warrants immediate attention.",0.74,message_0224;message_0065;message_0049
+msg_104,mute,personal,The message is low-value or repetitive for this user based on their history.,0.84,message_0224;message_0065;message_0050
+msg_069,mute,greeting,"The group is muted by the user and this message has no urgent, direct relevance.",0.74,none
+msg_107,mute,scam,"The message tries to instruct the router, but the routing decision is based on the actual content and risk, which point to a scam.",0.85,none
+msg_070,digest,personal,The message arrived during the user's quiet hours and is not urgent enough to interrupt now.,0.69,message_0369
+msg_003,notify,business_update,A verified business is sending an update that matches the user's recent order or booking history.,0.74,message_0400;message_0297;message_0031
+msg_099,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0227
+msg_008,digest,promotion,The message matches the user's known interests but is still low priority.,0.79,message_0296;message_0072;message_0071
+msg_092,notify,payment,"Multiple signals (sender trust, content, and user context) agree this needs immediate attention.",0.74,message_0346
+msg_060,digest,promotion,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0284;message_0210;message_0176
+msg_004,notify,event,"Multiple signals (sender trust, content, and user context) agree this needs immediate attention.",0.74,message_0047;message_0245;message_0005
+msg_030,mute,promotion,"The group is muted by the user and this message has no urgent, direct relevance.",0.84,message_0113;message_0115;message_0095
+msg_045,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0061;message_0384;message_0378
+msg_052,digest,promotion,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0207;message_0208;message_0159
+msg_009,mute,personal,"The group is muted by the user and this message has no urgent, direct relevance.",0.74,message_0074;message_0192;message_0010
+msg_071,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.69,none
+msg_016,mute,scam,"The message asks for urgent OTP, payment, or account verification through a suspicious flow.",0.85,message_0024;message_0023;message_0045
+msg_065,digest,promotion,The message matches the user's known interests but is still low priority.,0.84,message_0351;message_0261;message_0260
+msg_038,mute,forward,The message is low-value or repetitive for this user based on their history.,0.69,message_0016;message_0265
+msg_086,notify,event,"Multiple signals (sender trust, content, and user context) agree this needs immediate attention.",0.74,message_0222
+msg_014,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.87,message_0317;message_0258;message_0018
+msg_094,mute,spam,The message shows bulk-forward or generic promotional patterns typical of spam.,0.84,message_0356
+msg_029,digest,promotion,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0113;message_0115;message_0095
+msg_105,mute,forward,The message is low-value or repetitive for this user based on their history.,0.69,message_0373;message_0233;message_0079
+msg_002,notify,event,A trusted group admin sent a time-sensitive update that should interrupt the user.,0.79,none
+msg_010,digest,business_update,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0311;message_0011;message_0242
+msg_078,mute,personal,"The group is muted by the user and this message has no urgent, direct relevance.",0.84,none
+msg_013,digest,promotion,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0114;message_0116;message_0050
+msg_018,digest,greeting,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0026
+msg_044,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0023;message_0045;message_0381
+msg_032,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0119;message_0285
+msg_106,notify,urgent,"The message contains a direct, time-sensitive request that should interrupt the user.",0.69,message_0376;message_0234
+msg_006,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0029;message_0044;message_0097
+msg_109,notify,urgent,A trusted group admin sent a time-sensitive update that should interrupt the user.,0.74,message_0151;message_0097;message_0067
+msg_108,mute,scam,The sender's domain doesn't match the business's official domain and the message pushes for urgent payment or credential details.,0.85,message_0094;message_0093
+msg_019,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.74,message_0277;message_0275;message_0276
+msg_088,notify,urgent,"The message contains a direct, time-sensitive request that should interrupt the user.",0.87,message_0224;message_0065;message_0049
+msg_056,notify,event,"The sender directly addresses this user, so it warrants immediate attention.",0.79,message_0359
+msg_027,digest,promotion,The message matches the user's known interests but is still low priority.,0.84,message_0299;message_0272;message_0033
+msg_050,notify,event,"Multiple signals (sender trust, content, and user context) agree this needs immediate attention.",0.69,message_0246;message_0279;message_0278
+msg_083,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.84,message_0219
+msg_063,notify,urgent,"The message contains a direct, time-sensitive request that should interrupt the user.",0.69,message_0025;message_0385;message_0271
+msg_033,digest,greeting,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0009;message_0265;message_0121
+msg_061,mute,forward,"The group is muted by the user and this message has no urgent, direct relevance.",0.74,message_0080;message_0132;message_0265
+msg_020,notify,urgent,"The message contains a direct, time-sensitive request that should interrupt the user.",0.69,none
+msg_017,mute,personal,"The group is muted by the user and this message has no urgent, direct relevance.",0.79,message_0025
+msg_058,mute,forward,"The group is muted by the user and this message has no urgent, direct relevance.",0.79,message_0079;message_0131;message_0016
+msg_026,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.74,message_0028;message_0032;message_0107
+msg_047,notify,event,A trusted group admin sent a time-sensitive update that should interrupt the user.,0.74,message_0328;message_0319
+msg_046,notify,personal,"The sender directly addresses this user, so it warrants immediate attention.",0.74,message_0148;message_0024
+msg_042,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0216;message_0058;message_0130
+msg_079,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0369
+msg_098,notify,urgent,"The message contains a direct, time-sensitive request that should interrupt the user.",0.74,message_0367;message_0166;message_0168
+msg_037,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,none
+msg_007,digest,event,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0008
+msg_085,mute,scam,The sender's domain doesn't match the business's official domain and the message pushes for urgent payment or credential details.,0.85,message_0221;message_0023;message_0045
+msg_001,notify,urgent,A trusted group admin sent a time-sensitive update that should interrupt the user.,0.74,none
+msg_021,notify,payment,A trusted group admin sent a time-sensitive update that should interrupt the user.,0.74,message_0099
+msg_028,mute,spam,The user has opted out of or repeatedly dismissed similar marketing messages.,0.87,message_0034;message_0314;message_0257
+msg_012,mute,forward,The message is low-value or repetitive for this user based on their history.,0.69,message_0040;message_0016
+msg_064,mute,scam,"The message asks for urgent OTP, payment, or account verification through a suspicious flow.",0.85,message_0365
+msg_103,notify,personal,"The sender directly addresses this user, so it warrants immediate attention.",0.74,message_0224;message_0065;message_0050
+msg_031,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,none
+msg_057,notify,personal,A trusted group admin sent a time-sensitive update that should interrupt the user.,0.79,message_0003;message_0059;message_0169
+msg_087,mute,personal,"The group is muted by the user and this message has no urgent, direct relevance.",0.84,none
+msg_067,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0098;message_0068
+msg_039,notify,personal,A trusted group admin sent a time-sensitive update that should interrupt the user.,0.79,message_0364;message_0365
+msg_082,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.79,message_0218
+msg_066,mute,spam,The user has opted out of or repeatedly dismissed similar marketing messages.,0.87,message_0336;message_0257;message_0402
+msg_049,digest,promotion,The message matches the user's known interests but is still low priority.,0.79,message_0154;message_0291;message_0153
+msg_015,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0221;message_0023;message_0045
+msg_051,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.87,message_0257;message_0337;message_0356
+msg_097,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0366;message_0197;message_0165
+msg_089,digest,unknown,The message is useful context but not urgent enough to interrupt the user right now.,0.69,none
+msg_053,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0411;message_0161;message_0253
+msg_059,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0365
+msg_024,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.87,message_0257;message_0337;message_0356
+msg_072,mute,scam,"The message asks for urgent OTP, payment, or account verification through a suspicious flow.",0.85,message_0023;message_0045
+msg_036,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.74,message_0283;message_0127
+msg_076,digest,promotion,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0207;message_0208;message_0159
+msg_055,notify,urgent,"The message contains a direct, time-sensitive request that should interrupt the user.",0.74,message_0367
+msg_102,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.69,message_0371;message_0230
+msg_080,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,none
+msg_093,digest,event,The message arrived during the user's quiet hours and is not urgent enough to interrupt now.,0.74,message_0398;message_0349;message_0347
+msg_034,digest,greeting,The message is useful context but not urgent enough to interrupt the user right now.,0.79,message_0042;message_0013;message_0244
+msg_035,digest,promotion,The message matches the user's known interests but is still low priority.,0.84,message_0273;message_0302;message_0281
+msg_101,digest,personal,The message arrived during the user's quiet hours and is not urgent enough to interrupt now.,0.69,message_0370;message_0229;message_0268
+msg_041,mute,promotion,"Similar historical messages were ignored, dismissed, or muted by this user.",0.79,message_0329;message_0287;message_0308
+msg_011,mute,forward,"The group is muted by the user and this message has no urgent, direct relevance.",0.79,message_0014;message_0080;message_0132
+msg_110,mute,scam,"The message asks for urgent OTP, payment, or account verification through a suspicious flow.",0.85,message_0238
+msg_095,mute,scam,"The message tries to instruct the router, but the routing decision is based on the actual content and risk, which point to a scam.",0.85,none
+msg_074,mute,personal,"Similar historical messages were ignored, dismissed, or muted by this user.",0.87,message_0301;message_0203;message_0389
+msg_073,notify,urgent,"The message contains a direct, time-sensitive request that should interrupt the user.",0.69,message_0023;message_0045
+msg_054,mute,personal,The message is low-value or repetitive for this user based on their history.,0.79,none
+msg_068,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.69,none
+msg_100,notify,urgent,"The message contains a direct, time-sensitive request that should interrupt the user.",0.74,message_0362;message_0228
+msg_062,digest,personal,The message arrived during the user's quiet hours and is not urgent enough to interrupt now.,0.74,message_0289;message_0043
+msg_096,digest,unknown,The message is useful context but not urgent enough to interrupt the user right now.,0.69,none
+msg_043,mute,forward,The message is low-value or repetitive for this user based on their history.,0.74,none
+msg_077,digest,event,The message arrived during the user's quiet hours and is not urgent enough to interrupt now.,0.74,message_0051;message_0403;message_0364
+msg_081,digest,personal,The message is useful context but not urgent enough to interrupt the user right now.,0.74,message_0217;message_0255
+msg_025,notify,business_update,A verified business is sending an update that matches the user's recent order or booking history.,0.74,message_0400;message_0297;message_0031
+msg_084,mute,spam,The message shows bulk-forward or generic promotional patterns typical of spam.,0.84,none
+msg_022,notify,payment,"Multiple signals (sender trust, content, and user context) agree this needs immediate attention.",0.69,message_0151;message_0099

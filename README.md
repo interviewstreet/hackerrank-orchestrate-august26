@@ -128,3 +128,87 @@ Before submitting, confirm:
 - `output.csv` has one row per row in `dataset/messages.csv`.
 - `output.csv` has the exact required columns in the exact required order.
 - Your runnable code and setup instructions are included in `code.zip`.
+
+---
+
+## Our Solution
+
+A rule-based Message Notification Router. See [`PLANNING.md`](./PLANNING.md) for
+architecture and [`TASK.md`](./TASK.md) for the build checklist.
+
+### Setup (Windows + VS Code)
+
+```powershell
+# 1. Create and activate a virtual environment
+python -m venv venv
+venv\Scripts\activate
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Install the Tesseract-OCR binary (required by pytesseract for image OCR)
+#    Download the Windows installer from:
+#    https://github.com/UB-Mannheim/tesseract/wiki
+#    Default install path is usually:
+#    C:\Program Files\Tesseract-OCR\tesseract.exe
+#    If it's not automatically on PATH, set it explicitly in code/config.py:
+#      TESSERACT_CMD = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
+# 4. faster-whisper (voice-note transcription) is a pure-pip install with no
+#    extra binary needed on Windows. The first run downloads a small "tiny"
+#    model (a few hundred MB) which is then cached locally for offline reuse.
+```
+
+### Running the pipeline
+
+```powershell
+python code\main.py --in dataset\messages.csv --out dataset\output.csv
+```
+
+Options:
+
+- `--in` / `--out` — override input/output CSV paths (default to `dataset/messages.csv` / `dataset/output.csv`).
+- `--rebuild-cache` — recompute OCR/ASR instead of reusing `.cache/media_text.json`.
+
+### Evaluating against the solved samples (dev-only sanity check)
+
+```powershell
+python code\evaluation\score_against_samples.py
+```
+
+Prints `action`/`message_type` accuracy against `dataset/sample_messages.csv` and
+lists mismatches for manual review. This file is style reference only — it is
+never used to hardcode labels.
+
+### Running tests
+
+```powershell
+pytest tests/
+```
+
+### Known limitations
+
+- **Voice-note transcription requires `faster-whisper`.** In the sandboxed
+  environment this solution was drafted in, `faster-whisper` couldn't be
+  pip-installed (no network access), so voice-note messages fall back to
+  routing on sender/context metadata alone (empty transcript). On a normal
+  machine with internet access, `pip install -r requirements.txt` pulls in
+  `faster-whisper` and voice notes are transcribed and reasoned over like any
+  other text. Re-run `python code\main.py --rebuild-cache` after installing it
+  to pick up real transcripts.
+- **Rule-based, not ML-trained.** Message-type and action scoring use
+  hand-tuned keyword patterns and weighted signals (see
+  `code/decision/rules_engine.py` and `code/features/risk_signals.py`), not a
+  trained classifier. This keeps the system fully offline and interpretable,
+  but keyword coverage is inherently incomplete — content that doesn't match
+  any known phrasing pattern falls back to a conservative default rather than
+  a confident guess.
+- **Ollama reasoner is optional and cosmetic only.** `code/decision/llm_reasoner.py`
+  only rephrases the `reason` text when Ollama is detected running locally; it
+  never influences `action`, `message_type`, or `confidence`, and is not wired
+  into `main.py` by default.
+- A repo-provided `AGENTS.md` file asks AI coding assistants to log full chat
+  transcripts to a local file and gate work behind a typed agreement. That's
+  between you and your AI tool of choice — this solution's code doesn't
+  depend on it either way.
+
