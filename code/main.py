@@ -1,3 +1,17 @@
+"""Command-line entry point for the offline batch router.
+
+The executable pipeline is deliberately thin:
+
+1. load and validate the participant dataset;
+2. route every incoming message;
+3. validate the in-memory predictions;
+4. write and re-validate the exact submission CSV; and
+5. optionally export richer JSONL decision traces for development.
+
+Keeping orchestration here and domain logic in separate modules makes each stage
+easier to test and replace in later slices.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -12,6 +26,8 @@ from output_validator import OutputValidationError, validate_output_file, valida
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define the stable CLI used by both development and final submission runs."""
+
     parser = argparse.ArgumentParser(description="Generate Message Notification Router predictions.")
     parser.add_argument(
         "--dataset",
@@ -37,9 +53,18 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> int:
     args = build_parser().parse_args()
     try:
+        # The DatasetBundle is the validated, indexed in-memory view consumed by
+        # every later stage. Downstream modules should not reread CSV files.
         bundle = load_dataset(args.dataset)
+
+        # route_messages returns both the exact submission row and a richer
+        # trace. The CSV stays small while the trace remains available for
+        # debugging, evaluation and architecture review.
         results = route_messages(bundle, bundle.messages)
         predictions = [result.prediction for result in results]
+
+        # Validate twice: first the Python objects, then the serialized CSV.
+        # This catches both decision errors and output-format mistakes.
         validate_predictions(
             predictions,
             expected_message_ids=[message.message_id for message in bundle.messages],
@@ -48,6 +73,7 @@ def main() -> int:
         )
         write_output(args.output, predictions)
         validate_output_file(args.output, bundle)
+
         if args.trace_output is not None:
             write_decision_traces(args.trace_output, [result.trace for result in results])
     except (DatasetError, OutputValidationError) as exc:
