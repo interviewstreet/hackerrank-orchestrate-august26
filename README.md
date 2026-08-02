@@ -72,6 +72,61 @@ You may use any language or runtime. Python, JavaScript, and TypeScript are all 
 
 ---
 
+## Run The Baseline Router
+
+Install Python dependencies:
+
+```bash
+python3 -m pip install -r code/requirements.txt
+```
+
+System dependencies for multimodal extraction:
+
+1. Install Tesseract OCR binary (required by `pytesseract`).
+2. Install `ffmpeg` (recommended for robust audio decoding in ASR backends).
+
+Optional runtime flags:
+
+```bash
+# Disable OCR extraction for image rows
+export ENABLE_MEDIA_OCR=0
+
+# Disable ASR extraction for voice rows
+export ENABLE_MEDIA_ASR=0
+
+# Choose ASR model size for faster-whisper (tiny, base, small, medium, large-v3)
+export ASR_MODEL_SIZE=base
+```
+
+From the repository root:
+
+```bash
+python3 code/main.py
+```
+
+This reads from `dataset/messages.csv` and writes predictions to `dataset/output.csv`.
+
+Optional arguments:
+
+```bash
+python3 code/main.py --dataset-dir dataset --input-file messages.csv --output-file dataset/output.csv
+```
+
+Run against solved sample rows for tuning:
+
+```bash
+python3 code/main.py --input-file sample_messages.csv --output-file dataset/output_sample.csv
+python3 code/evaluation/main.py --pred-file dataset/output_sample.csv
+```
+
+Run regression tests:
+
+```bash
+python3 -m unittest discover -s code/evaluation -p "test_*.py" -v
+```
+
+---
+
 ## Requirements
 
 Your solution must:
