@@ -1,3 +1,10 @@
+"""Small, dependency-free text similarity helper for evidence retrieval.
+
+This is intentionally a transparent local TF-IDF baseline rather than an
+embedding service or vector database. It is deterministic, offline and easy to
+inspect; a later slice may replace it behind the same retrieval interface.
+"""
+
 from __future__ import annotations
 
 import math
@@ -16,6 +23,8 @@ STOPWORDS = {
 
 
 def tokenize(text: str) -> list[str]:
+    """Normalize text into meaningful alphanumeric tokens."""
+
     return [
         token
         for token in TOKEN_PATTERN.findall(text.lower())
@@ -24,9 +33,14 @@ def tokenize(text: str) -> list[str]:
 
 
 def tfidf_cosine_similarities(query: str, documents: list[str]) -> list[float]:
+    """Compare one query with each document using local TF-IDF cosine scores."""
+
     if not documents:
         return []
 
+    # The query and candidate documents form a tiny temporary corpus for this
+    # incoming message. Rare shared words therefore contribute more than common
+    # words, while cosine similarity avoids favouring longer messages.
     tokenized = [tokenize(query), *(tokenize(document) for document in documents)]
     if not tokenized[0]:
         return [0.0] * len(documents)
