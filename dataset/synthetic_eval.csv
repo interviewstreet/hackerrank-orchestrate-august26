@@ -1,0 +1,11 @@
+message_id,user_id,conversation_type,group_id,business_id,sender_user_id,created_at,message_text,media_type,media_id,forwarded_count,expected_action,expected_message_type
+urgent_personal,u_001,personal,, ,u_002,2026-08-02 09:00,Can you call me now?,,,0,notify,urgent
+family_greeting,u_001,group,group_001,,u_005,2026-08-02 09:10,Good morning everyone wishing you a peaceful day.,,,0,digest,greeting
+trusted_promo,u_001,business,,business_011,,2026-08-02 09:20,Limited time offer just for you.,,,0,digest,promotion
+order_shipment_update,u_001,business,,business_001,,2026-08-02 09:30,Your order has shipped and will arrive today.,,,0,notify,business_update
+payment_scam,u_001,business,,business_051,,2026-08-02 09:40,Verify your account and provide your payment card details.,,,0,mute,scam
+forwarded_chain,u_001,group,group_002,,u_006,2026-08-02 09:50,Fwd as received: share this with everyone.,,,7,mute,spam
+school_notice,u_001,group,group_003,,u_007,2026-08-02 10:00,School reminder: consent form attached and bus timing changed today.,,,0,notify,event
+protective_safety_advisory,u_001,business,,business_001,,2026-08-02 10:10,Safety advisory: we will never ask for your OTP or password. Please do not share it.,,,0,digest,business_update
+media_only_voice,u_001,personal,, ,u_004,2026-08-02 10:20,,voice,vn_001,0,digest,personal
+admin_group_reminder,u_001,group,group_002,,u_008,2026-08-02 10:30,Reminder: this is the regular weekly reminder.,,,0,digest,personal
