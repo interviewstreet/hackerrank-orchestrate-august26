@@ -219,3 +219,24 @@ This repository includes a project showcase website for GitHub Pages.
 | `assets/` | SVG illustrations and icons |
 
 The website does not expose source code, implementation details, or datasets.
+
+---
+
+## 🌐 Live Demo
+
+The project showcase is available here:
+
+**https://Sanjay7127.github.io/hackerrank-orchestrate-august26/**
+
+This website includes:
+
+- Project overview
+- Multi-agent architecture
+- Routing pipeline
+- Context, Media, and Safety agents
+- Evaluation pipeline
+- Tech stack
+- Submission highlights
+
+**Note:**
+This website is a showcase only. The official HackerRank submission consists of the code package, generated predictions, and chat transcript as required by the competition.
