@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,,,,,
-msg_091,,,,,
-msg_090,,,,,
-msg_048,,,,,
-msg_040,,,,,
-msg_075,,,,,
-msg_005,,,,,
-msg_104,,,,,
-msg_069,,,,,
-msg_107,,,,,
-msg_070,,,,,
-msg_003,,,,,
-msg_099,,,,,
-msg_008,,,,,
-msg_092,,,,,
-msg_060,,,,,
-msg_004,,,,,
-msg_030,,,,,
-msg_045,,,,,
-msg_052,,,,,
-msg_009,,,,,
-msg_071,,,,,
-msg_016,,,,,
-msg_065,,,,,
-msg_038,,,,,
-msg_086,,,,,
-msg_014,,,,,
-msg_094,,,,,
-msg_029,,,,,
-msg_105,,,,,
-msg_002,,,,,
-msg_010,,,,,
-msg_078,,,,,
-msg_013,,,,,
-msg_018,,,,,
-msg_044,,,,,
-msg_032,,,,,
-msg_106,,,,,
-msg_006,,,,,
-msg_109,,,,,
-msg_108,,,,,
-msg_019,,,,,
-msg_088,,,,,
-msg_056,,,,,
-msg_027,,,,,
-msg_050,,,,,
-msg_083,,,,,
-msg_063,,,,,
-msg_033,,,,,
-msg_061,,,,,
-msg_020,,,,,
-msg_017,,,,,
-msg_058,,,,,
-msg_026,,,,,
-msg_047,,,,,
-msg_046,,,,,
-msg_042,,,,,
-msg_079,,,,,
-msg_098,,,,,
-msg_037,,,,,
-msg_007,,,,,
-msg_085,,,,,
-msg_001,,,,,
-msg_021,,,,,
-msg_028,,,,,
-msg_012,,,,,
-msg_064,,,,,
-msg_103,,,,,
-msg_031,,,,,
-msg_057,,,,,
-msg_087,,,,,
-msg_067,,,,,
-msg_039,,,,,
-msg_082,,,,,
-msg_066,,,,,
-msg_049,,,,,
-msg_015,,,,,
-msg_051,,,,,
-msg_097,,,,,
-msg_089,,,,,
-msg_053,,,,,
-msg_059,,,,,
-msg_024,,,,,
-msg_072,,,,,
-msg_036,,,,,
-msg_076,,,,,
-msg_055,,,,,
-msg_102,,,,,
-msg_080,,,,,
-msg_093,,,,,
-msg_034,,,,,
-msg_035,,,,,
-msg_101,,,,,
-msg_041,,,,,
-msg_011,,,,,
-msg_110,,,,,
-msg_095,,,,,
-msg_074,,,,,
-msg_073,,,,,
-msg_054,,,,,
-msg_068,,,,,
-msg_100,,,,,
-msg_062,,,,,
-msg_096,,,,,
-msg_043,,,,,
-msg_077,,,,,
-msg_081,,,,,
-msg_025,,,,,
-msg_084,,,,,
-msg_022,,,,,
+msg_023,notify,payment,The content is time-sensitive and relevant to the user. Similar messages from this source received positive engagement.,0.73,message_0243;message_0102
+msg_091,mute,scam,The message contains high-risk wording or requests sensitive action. Similar messages from this sender were reported.,0.75,message_0238;message_0381
+msg_090,mute,unknown,The message has low value for the user.,0.53,none
+msg_048,notify,urgent,The content is time-sensitive and relevant to the user.,0.62,none
+msg_040,mute,forward,"The message has low value for the user. Recent messages from this sender were dismissed, muted, or reported.",0.75,message_0136
+msg_075,digest,unknown,The message is useful but not urgent enough to interrupt. Similar messages from this source received positive engagement.,0.64,message_0206;message_0205
+msg_005,notify,urgent,The content is time-sensitive and relevant to the user. Similar messages from this sender received positive engagement.,0.59,message_0065
+msg_104,mute,unknown,"The message has low value for the user. Similar messages from this sender were dismissed, muted, or reported.",0.75,message_0050;message_0224
+msg_069,mute,greeting,"The message has low value for the user. Similar messages from this sender were dismissed, muted, or reported.",0.93,message_0193;message_0177
+msg_107,mute,scam,The message contains high-risk wording or requests sensitive action.,0.95,none
+msg_070,mute,scam,The message contains high-risk wording or requests sensitive action.,0.75,none
+msg_003,notify,business_update,The content is time-sensitive and relevant to the user. Similar messages from this source received positive engagement.,0.75,message_0031;message_0400;message_0267
+msg_099,digest,personal,The message is useful but not urgent enough to interrupt. Similar messages from this sender received positive engagement.,0.64,message_0227
+msg_008,digest,unknown,The message is relevant but deferred because it arrived during quiet hours.,0.58,none
+msg_092,digest,payment,The message is useful but not urgent enough to interrupt.,0.57,none
+msg_060,digest,promotion,The promotion is relevant enough to keep but does not require interruption. Similar messages from this sender received positive engagement.,0.7,message_0176;message_0284
+msg_004,notify,event,The content is time-sensitive and relevant to the user. Similar messages from this source received positive engagement.,0.75,message_0245;message_0005;message_0064
+msg_030,mute,promotion,"The promotion conflicts with the user's preferences or interaction pattern. Similar messages from this sender were dismissed, muted, or reported.",0.68,message_0115;message_0050;message_0335
+msg_045,notify,urgent,The content is time-sensitive and relevant to the user.,0.67,none
+msg_052,mute,scam,The message contains high-risk wording or requests sensitive action. Similar messages from this source were reported.,0.95,message_0207;message_0159;message_0160
+msg_009,mute,unknown,The message has low value for the user.,0.59,none
+msg_071,mute,unknown,The message has low value for the user.,0.56,none
+msg_016,notify,urgent,The content is time-sensitive and relevant to the user.,0.58,none
+msg_065,digest,promotion,The promotion is relevant enough to keep but does not require interruption. Similar messages from this source received positive engagement.,0.72,message_0261;message_0185
+msg_038,notify,forward,The content is time-sensitive and relevant to the user.,0.58,none
+msg_086,digest,personal,The message is deferred because its media could not be interpreted fully. Similar messages from this source received positive engagement.,0.45,message_0222
+msg_014,mute,promotion,"The promotion conflicts with the user's preferences or interaction pattern. Similar messages from this source were dismissed, muted, or reported.",0.95,message_0017;message_0258;message_0018
+msg_094,digest,promotion,The promotion is relevant enough to keep but does not require interruption.,0.57,none
+msg_029,mute,promotion,"The promotion conflicts with the user's preferences or interaction pattern. Recent messages from this source were dismissed, muted, or reported.",0.68,message_0095
+msg_105,notify,forward,The content is time-sensitive and relevant to the user.,0.58,none
+msg_002,notify,event,The content is time-sensitive and relevant to the user. Similar messages from this sender received positive engagement.,0.87,message_0169;message_0003;message_0059
+msg_010,digest,business_update,The message is useful but not urgent enough to interrupt. Similar messages from this source received positive engagement.,0.73,message_0011;message_0242;message_0076
+msg_078,mute,scam,The message contains high-risk wording or requests sensitive action.,0.87,none
+msg_013,mute,promotion,"The promotion conflicts with the user's preferences or interaction pattern. Similar messages from this sender were dismissed, muted, or reported.",0.95,message_0082
+msg_018,digest,forward,"The message may be relevant, but its immediate intent is unclear.",0.48,none
+msg_044,mute,scam,The message contains high-risk wording or requests sensitive action. Similar messages from this sender were reported.,0.75,message_0143
+msg_032,digest,personal,The message is useful but not urgent enough to interrupt. Similar messages from this sender received positive engagement.,0.61,message_0119;message_0285
+msg_106,digest,personal,The message is useful but not urgent enough to interrupt. Similar messages from this sender received positive engagement.,0.64,message_0234;message_0376
+msg_006,digest,personal,The message is useful but not urgent enough to interrupt. Similar messages from this sender received positive engagement.,0.74,message_0029;message_0044;message_0067
+msg_109,notify,urgent,The content is time-sensitive and relevant to the user.,0.62,none
+msg_108,mute,scam,The message contains high-risk wording or requests sensitive action. Recent messages from this source were reported.,0.95,message_0094;message_0093
+msg_019,notify,payment,The content is time-sensitive and relevant to the user.,0.47,none
+msg_088,mute,unknown,"Unavailable media and source context indicate low value or risk. Similar messages from this sender were dismissed, muted, or reported.",0.45,message_0115;message_0050;message_0224
+msg_056,notify,event,The content is time-sensitive and relevant to the user.,0.82,none
+msg_027,digest,promotion,The promotion is relevant enough to keep but does not require interruption. Similar messages from this source received positive engagement.,0.45,message_0272;message_0033;message_0007
+msg_050,notify,event,The content is time-sensitive and relevant to the user. Similar messages from this source received positive engagement.,0.91,message_0279
+msg_083,digest,personal,The message is deferred because its media could not be interpreted fully. Similar messages from this sender received positive engagement.,0.45,message_0219
+msg_063,notify,urgent,The content is time-sensitive and relevant to the user.,0.58,none
+msg_033,digest,greeting,The message is useful but not urgent enough to interrupt.,0.7,none
+msg_061,notify,greeting,The content is time-sensitive and relevant to the user.,0.62,none
+msg_020,notify,urgent,The content is time-sensitive and relevant to the user.,0.7,none
+msg_017,notify,urgent,The content is time-sensitive and relevant to the user.,0.56,none
+msg_058,notify,forward,The content is time-sensitive and relevant to the user.,0.56,none
+msg_026,mute,scam,The message contains high-risk wording or requests sensitive action. Similar messages from this source were reported.,0.95,message_0032;message_0107
+msg_047,digest,personal,The message is useful but not urgent enough to interrupt.,0.56,none
+msg_046,mute,scam,The message contains high-risk wording or requests sensitive action. Similar messages from this sender were reported.,0.75,message_0148;message_0147
+msg_042,notify,urgent,The content is time-sensitive and relevant to the user. Similar messages from this sender received positive engagement.,0.75,message_0140
+msg_079,mute,scam,The message contains high-risk wording or requests sensitive action.,0.75,none
+msg_098,notify,event,The content is time-sensitive and relevant to the user.,0.7,none
+msg_037,digest,personal,The message is useful but not urgent enough to interrupt.,0.56,none
+msg_007,digest,personal,The message is useful but not urgent enough to interrupt.,0.52,none
+msg_085,digest,personal,The message is deferred because its media could not be interpreted fully. Similar messages from this source received positive engagement.,0.45,message_0221
+msg_001,notify,urgent,The content is time-sensitive and relevant to the user.,0.75,none
+msg_021,notify,urgent,The content is time-sensitive and relevant to the user. Similar messages from this sender received positive engagement.,0.8,message_0068;message_0098
+msg_028,mute,promotion,"The promotion conflicts with the user's preferences or interaction pattern. Similar messages from this source were dismissed, muted, or reported.",0.68,message_0034;message_0112
+msg_012,mute,forward,The message has low value for the user.,0.85,none
+msg_064,mute,scam,The message contains high-risk wording or requests sensitive action. Similar messages from this sender were reported.,0.62,message_0184;message_0088;message_0202
+msg_103,digest,personal,The message is useful but not urgent enough to interrupt. Similar messages from this sender received positive engagement.,0.64,message_0065;message_0049
+msg_031,notify,event,The content is time-sensitive and relevant to the user.,0.67,none
+msg_057,notify,urgent,The content is time-sensitive and relevant to the user. Similar messages from this sender received positive engagement.,0.75,message_0169;message_0003;message_0059
+msg_087,mute,unknown,"Unavailable media and source context indicate low value or risk. Similar messages from this sender were dismissed, muted, or reported.",0.45,message_0204;message_0203;message_0223
+msg_067,digest,payment,The message is useful but not urgent enough to interrupt. Similar messages from this sender received positive engagement.,0.8,message_0068;message_0098
+msg_039,notify,event,The content is time-sensitive and relevant to the user.,0.85,none
+msg_082,digest,personal,The message is deferred because its media could not be interpreted fully. Similar messages from this sender received positive engagement.,0.45,message_0218;message_0397
+msg_066,mute,promotion,"The promotion conflicts with the user's preferences or interaction pattern. Similar messages from this source were dismissed, muted, or reported.",0.73,message_0188;message_0187
+msg_049,notify,business_update,The content is time-sensitive and relevant to the user.,0.59,none
+msg_015,mute,scam,The message contains high-risk wording or requests sensitive action.,0.75,none
+msg_051,mute,promotion,"The promotion conflicts with the user's preferences or interaction pattern. Similar messages from this source were dismissed, muted, or reported.",0.89,message_0257;message_0104;message_0157
+msg_097,digest,personal,The message is useful but not urgent enough to interrupt. Similar messages from this sender received positive engagement.,0.75,message_0054;message_0167;message_0225
+msg_089,digest,personal,The message is useful but not urgent enough to interrupt.,0.63,none
+msg_053,mute,forward,The message has low value for the user.,0.62,none
+msg_059,mute,unknown,The message has low value for the user.,0.56,none
+msg_024,mute,promotion,"The promotion conflicts with the user's preferences or interaction pattern. Similar messages from this source were dismissed, muted, or reported.",0.89,message_0257;message_0104;message_0157
+msg_072,mute,scam,The message contains high-risk wording or requests sensitive action.,0.75,none
+msg_036,mute,scam,The message contains high-risk wording or requests sensitive action. Similar messages from this source were reported.,0.75,message_0283;message_0127
+msg_076,mute,scam,The message contains high-risk wording or requests sensitive action. Similar messages from this source were reported.,0.95,message_0207;message_0159;message_0160
+msg_055,notify,personal,The content is time-sensitive and relevant to the user.,0.71,none
+msg_102,digest,personal,The message is useful but not urgent enough to interrupt. Recent messages from this sender received positive engagement.,0.74,message_0371;message_0230
+msg_080,digest,personal,The message is useful but not urgent enough to interrupt.,0.56,none
+msg_093,mute,scam,The message contains high-risk wording or requests sensitive action.,0.84,none
+msg_034,mute,greeting,"The message has low value for the user. Similar messages from this sender were dismissed, muted, or reported.",0.93,message_0013
+msg_035,digest,unknown,The message is useful but not urgent enough to interrupt. Similar messages from this source received positive engagement.,0.69,message_0281;message_0125
+msg_101,mute,unknown,The message has low value for the user.,0.58,none
+msg_041,notify,event,The content is time-sensitive and relevant to the user. Similar messages from this source received positive engagement.,0.54,message_0137;message_0138
+msg_011,notify,greeting,The content is time-sensitive and relevant to the user.,0.62,none
+msg_110,mute,scam,The message contains high-risk wording or requests sensitive action. Similar messages from this sender were reported.,0.75,message_0238;message_0381
+msg_095,mute,unknown,"The message has low value for the user. Similar messages from this sender were dismissed, muted, or reported.",0.95,message_0087;message_0183;message_0184
+msg_074,mute,promotion,"The promotion conflicts with the user's preferences or interaction pattern. Similar messages from this sender were dismissed, muted, or reported.",0.68,message_0203;message_0204;message_0358
+msg_073,notify,forward,The content is time-sensitive and relevant to the user.,0.56,none
+msg_054,notify,urgent,The content is time-sensitive and relevant to the user.,0.58,none
+msg_068,digest,personal,The message is useful but not urgent enough to interrupt.,0.65,none
+msg_100,notify,urgent,The content is time-sensitive and relevant to the user. Similar messages from this sender received positive engagement.,0.93,message_0362;message_0249;message_0117
+msg_062,digest,forward,The message is useful but not urgent enough to interrupt. Similar messages from this sender received positive engagement.,0.64,message_0043
+msg_096,mute,unknown,The message has low value for the user.,0.53,none
+msg_043,notify,forward,The content is time-sensitive and relevant to the user.,0.57,none
+msg_077,digest,event,The message is relevant but deferred because it arrived during quiet hours.,0.62,none
+msg_081,digest,personal,The message is deferred because its media could not be interpreted fully. Similar messages from this sender received positive engagement.,0.45,message_0217
+msg_025,notify,business_update,The content is time-sensitive and relevant to the user. Similar messages from this source received positive engagement.,0.74,message_0239;message_0004;message_0106
+msg_084,digest,personal,The message is deferred because its media could not be interpreted fully.,0.45,none
+msg_022,notify,urgent,The content is time-sensitive and relevant to the user.,0.62,none

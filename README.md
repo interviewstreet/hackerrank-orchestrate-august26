@@ -86,6 +86,57 @@ If you use API keys or secrets, read them from environment variables. Never hard
 
 ---
 
+## Run the Current Solution
+
+Install the Python dependency and run the batch entry point:
+
+```bash
+python -m pip install -r code/requirements.txt
+python code/main.py
+```
+
+The command validates the dataset contract, classifies every message, validates the
+complete output and historical evidence, then atomically publishes `dataset/output.csv`.
+
+Image OCR uses the local `tesseract` executable when available. Voice metadata uses
+`ffprobe` when available. Both are optional: missing tools or files trigger a
+deterministic context-only fallback with capped confidence rather than a crash.
+Voice transcripts can also be supplied as UTF-8 `.txt` files beside the matching audio
+file with the same base filename.
+
+Optional local Whisper transcription is opt-in so normal runs never download a model:
+
+```bash
+python -m pip install openai-whisper
+ENABLE_WHISPER=1 WHISPER_MODEL=tiny python code/main.py
+```
+
+Optional OpenAI image interpretation and audio transcription are also opt-in. The
+pipeline sends media only when both the feature flag and API key are present, caches
+successful extraction by content hash, and falls back deterministically on failure:
+
+```bash
+ENABLE_OPENAI_MEDIA=1 OPENAI_API_KEY=your_key python code/main.py
+```
+
+Override `OPENAI_VISION_MODEL` or `OPENAI_TRANSCRIPTION_MODEL` when needed. Never commit
+the API key.
+
+Replay the solved samples and inspect action, type, media, and confidence metrics with:
+
+```bash
+python code/evaluate.py
+```
+
+Run the full contract, determinism, uncertainty, media-stage, evidence, policy-rule, and
+bounded-review harness with:
+
+```bash
+python code/harness.py
+```
+
+---
+
 ## Evaluation
 
 Your `output.csv` will be compared against hidden ground-truth labels.
